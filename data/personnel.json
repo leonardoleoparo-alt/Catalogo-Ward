@@ -1,66 +1,162 @@
 [
   {
     "id": "W-0101",
-    "callsign": "KORSHUNOV",
-    "name": "Coronel Aleksandr Korshunov",
-    "rank": "Comandante Operacional WARD",
-    "clearance": "NÍVEL V // SUPREMO",
-    "trustIndex": 100,
+    "callsign": "VOVA VIST",
+    "name": "Major Vova Vist",
+    "rank": "Major, Comandante Operacional WARD",
+    "clearance": "NÍVEL IV // COMANDO GERAL",
+    "trustIndex": 98,
     "status": "EM COMANDO",
-    "sector": "QG Central WARD - Setor 01",
-    "operationsCount": 142,
+    "sector": "Comando Operacional WARD",
+    "operationsCount": 84,
     "record": [
-      "Estabeleceu o perímetro de contenção SIRCAA no Setor 04",
-      "Comandou a pacificação do complexo industrial de Rostok",
-      "Autorizou o Protocolo W-07 para requisição de artefatos anômalos"
+      "Supervisão e comando tático das bases operacionais Norte e Sul",
+      "Homologação de requisições de inteligência, artefatos e espécimes",
+      "Diretiva de segurança territorial e contenção da Zona"
     ]
   },
   {
-    "id": "W-0194",
-    "callsign": "VOVA",
-    "name": "Capitão Vladimir 'Vova' Reznov",
-    "rank": "Líder de Esquadrão Tático",
+    "id": "W-0210",
+    "callsign": "BITTOV",
+    "name": "Capitão Viktor Bittov",
+    "rank": "Capitão Sul, Líder de Esquadrão Tático",
     "clearance": "NÍVEL III // TÁTICO",
-    "trustIndex": 88,
-    "status": "EM PATRULHA ATIVA",
-    "sector": "Perímetro Yantar / Laboratórios X",
-    "operationsCount": 49,
-    "record": [
-      "14 incursões bem-sucedidas em campos de alta radiação",
-      "Recuperação de 6 relatórios confidenciais de pesquisa anômala",
-      "Neutralização de ameaça psiônica de nível Controller"
-    ]
-  },
-  {
-    "id": "W-0238",
-    "callsign": "RICHTER",
-    "name": "Tenente Alexey Richter",
-    "rank": "Especialista em Logística e Armeiro",
-    "clearance": "NÍVEL III // TÉCNICO",
     "trustIndex": 92,
-    "status": "BASE OPERACIONAL",
-    "sector": "Oficina Balística - Setor Sul",
-    "operationsCount": 36,
+    "status": "EM PATRULHA",
+    "sector": "Base Operacional Sul",
+    "operationsCount": 62,
     "record": [
-      "Desenvolvimento de placas de blindagem cerâmica Nível IV",
-      "Supervisão da distribuição de munição perfurante AP",
-      "Manutenção da rede de suprimentos da WARD"
+      "Liderança de incursões de patrulha e resposta rápida no setor Sul",
+      "Neutralização de ameaças e contenção de anomalias",
+      "Gestão tática do esquadrão operacional Sul"
     ]
   },
   {
-    "id": "W-0412",
-    "callsign": "TARAS",
-    "name": "Sargento Taras Boyko",
-    "rank": "Operador de Reconhecimento",
+    "id": "W-0225",
+    "callsign": "PAVLO",
+    "name": "2º Sargento Yaroslav Pavlo",
+    "rank": "Segundo Sargento Sul",
+    "clearance": "NÍVEL II // CAMPO",
+    "trustIndex": 86,
+    "status": "ATIVO EM CAMPO",
+    "sector": "Base Operacional Sul",
+    "operationsCount": 41,
+    "record": [
+      "Operações de escolta e segurança de comboios na região Sul",
+      "Varredura e segurança do posto avançado Sul",
+      "Controle de postos de controle de passagem"
+    ]
+  },
+  {
+    "id": "W-0244",
+    "callsign": "SOLOTOV",
+    "name": "3º Sargento Bohdan Solotov",
+    "rank": "Terceiro Sargento Sul",
+    "clearance": "NÍVEL II // CAMPO",
+    "trustIndex": 81,
+    "status": "ATIVO EM CAMPO",
+    "sector": "Base Operacional Sul",
+    "operationsCount": 34,
+    "record": [
+      "Manutenção da disciplina de combate e patrulhas de curto alcance",
+      "Recuperação de suprimentos balísticos",
+      "Apoio direto às operações de contenção"
+    ]
+  },
+  {
+    "id": "W-0289",
+    "callsign": "SOKOLOV",
+    "name": "Cabo Boris Sokolov",
+    "rank": "Cabo Sul",
+    "clearance": "NÍVEL II // CAMPO",
+    "trustIndex": 76,
+    "status": "EM OPERAÇÃO",
+    "sector": "Base Operacional Sul",
+    "operationsCount": 25,
+    "record": [
+      "Patrulha perimetral e guarda de ativos táticos",
+      "Operações conjuntas de segurança da Base Sul",
+      "Controle de armamento de infantaria"
+    ]
+  },
+  {
+    "id": "W-0315",
+    "callsign": "KOZLOV",
+    "name": "Soldado Mayorka Kozlov",
+    "rank": "Soldado Sul",
+    "clearance": "NÍVEL I // BÁSICO",
+    "trustIndex": 70,
+    "status": "EM SERVIÇO",
+    "sector": "Base Operacional Sul",
+    "operationsCount": 16,
+    "record": [
+      "Sentinela e guarda da guarnição da Base Sul",
+      "Apoio à triagem e recepção de materiais",
+      "Treinamento de manuseio balístico"
+    ]
+  },
+  {
+    "id": "W-0150",
+    "callsign": "KALAHURSKYI",
+    "name": "Tenente Danylo Kalahurskyi",
+    "rank": "Tenente Norte, Especialista em Logística",
+    "clearance": "NÍVEL III // TÉCNICO",
+    "trustIndex": 94,
+    "status": "BASE NORTE",
+    "sector": "Base Operacional Norte",
+    "operationsCount": 58,
+    "record": [
+      "Supervisão de estoque do Arsenal Norte e bancadas de montagem",
+      "Distribuição de equipamentos militares de alta proteção",
+      "Gestão logística de fuzis e sistemas de navegação"
+    ]
+  },
+  {
+    "id": "W-0178",
+    "callsign": "KOMAROV",
+    "name": "Sargento Yevgeny Komarov",
+    "rank": "Sargento Norte",
+    "clearance": "NÍVEL II // CAMPO",
+    "trustIndex": 84,
+    "status": "ATIVO EM CAMPO",
+    "sector": "Base Operacional Norte",
+    "operationsCount": 38,
+    "record": [
+      "Patrulha e segurança no perímetro da Base Norte",
+      "Coordenação de defesas de perímetro e postos de tiro",
+      "Inspeções operacionais de armamento"
+    ]
+  },
+  {
+    "id": "W-0192",
+    "callsign": "VOLKOV",
+    "name": "Cabo Dmitri Volkov",
+    "rank": "Cabo Norte, Operador de Reconhecimento",
     "clearance": "NÍVEL II // CAMPO",
     "trustIndex": 79,
-    "status": "EM OPERAÇÃO",
-    "sector": "Zona de Exclusão - Pântanos",
-    "operationsCount": 21,
+    "status": "RECONHECIMENTO",
+    "sector": "Base Operacional Norte",
+    "operationsCount": 29,
     "record": [
-      "Mapeamento de anomalias elétricas no Setor 07",
-      "Entrega de espécimes e amostras biológicas de mutantes",
-      "Escolta de cientistas da equipe SIRCAA"
+      "Reconhecimento avançado em setores anômalos do Norte",
+      "Mapeamento de atividade mutante e rotas de incursão",
+      "Vigilância de movimentações não autorizadas"
+    ]
+  },
+  {
+    "id": "W-0330",
+    "callsign": "DOROSHENKO",
+    "name": "Recruta Marko Doroshenko",
+    "rank": "Recruta Norte",
+    "clearance": "NÍVEL I // BÁSICO",
+    "trustIndex": 65,
+    "status": "EM TREINAMENTO",
+    "sector": "Base Operacional Norte",
+    "operationsCount": 8,
+    "record": [
+      "Integração às rotinas de segurança da Base Norte",
+      "Apoio na manutenção preventiva de equipamentos",
+      "Participação em patrulhas assistidas"
     ]
   }
 ]
