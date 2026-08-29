@@ -1,129 +1,253 @@
 [
   {
-    "id": "bancada-armeiro",
-    "name": "Bancada do Armeiro WARD",
-    "location": "Setor Operacional WARD",
+    "id": "bancada-crafts-base-sul",
+    "name": "Bancada de Crafts",
+    "location": "Bancada de Trabalho na Base Sul",
     "recipes": [
       {
-        "id": "fuzil-ward-specops",
-        "name": "Fuzil de Assalto WARD Spec-Ops",
+        "id": "exo-mk-3",
+        "name": "EXO MK III",
         "outputQuantity": 1,
-        "category": "Armas",
+        "category": "Exoesqueletos",
         "materials": [
-          { "name": "Receptor de Aço Militar", "quantity": 1 },
-          { "name": "Cano Estriado 5.56mm", "quantity": 1 },
-          { "name": "Componentes Mecânicos", "quantity": 4 }
+          { "name": "Cabo Militar", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Exoesqueleto", "quantity": 6 },
+          { "name": "Filtro de Energia Militar", "quantity": 1 },
+          { "name": "Tubo Corrugado Militar", "quantity": 1 },
+          { "name": "Placa de Circuito Militar", "quantity": 1 },
+          { "name": "Feixe de Fios", "quantity": 1 }
         ]
       },
       {
-        "id": "supressor-tatico",
-        "name": "Supressor Tático 5.45/5.56mm",
+        "id": "bateria-exo-x",
+        "name": "Bateria EXO X",
         "outputQuantity": 1,
-        "category": "Acessórios",
+        "category": "Fontes de Energia",
         "materials": [
-          { "name": "Tubo de Aço Refinado", "quantity": 1 },
-          { "name": "Defletores Internos", "quantity": 3 },
-          { "name": "Gaxeta de Vedação", "quantity": 2 }
+          { "name": "Artefato Bateria", "quantity": 6 },
+          { "name": "Bateria Militar 6-STEN-140-M", "quantity": 1 }
         ]
       },
       {
-        "id": "municao-556-ap",
-        "name": "Caixa 5.56x45mm AP (60un)",
+        "id": "exo-mk-2",
+        "name": "EXO MK II",
         "outputQuantity": 1,
-        "category": "Munição",
+        "category": "Exoesqueletos",
         "materials": [
-          { "name": "Pólvora Militar", "quantity": 2 },
-          { "name": "Estojos de Latão", "quantity": 4 },
-          { "name": "Pontas de Tungstênio", "quantity": 2 }
+          { "name": "Cabo Militar", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Exoesqueleto", "quantity": 3 },
+          { "name": "Filtro de Energia Militar", "quantity": 1 },
+          { "name": "Tubo Corrugado Militar", "quantity": 1 },
+          { "name": "Placa de Circuito Militar", "quantity": 1 },
+          { "name": "Feixe de Fios", "quantity": 1 }
         ]
       },
       {
-        "id": "municao-545-ap",
-        "name": "Caixa 5.45x39mm AP (60un)",
+        "id": "bateria-exo-ix",
+        "name": "Bateria EXO IX",
         "outputQuantity": 1,
-        "category": "Munição",
+        "category": "Fontes de Energia",
         "materials": [
-          { "name": "Pólvora Militar", "quantity": 2 },
-          { "name": "Estojos de Latão", "quantity": 3 },
-          { "name": "Pontas de Tungstênio", "quantity": 2 }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bancada-blindagens",
-    "name": "Bancada de Blindagens e Proteção",
-    "location": "Manutenção Balística WARD",
-    "recipes": [
-      {
-        "id": "colete-ward-mk4",
-        "name": "Colete Tático WARD Mk-4",
-        "outputQuantity": 1,
-        "category": "Blindagem",
-        "materials": [
-          { "name": "Placa Balística Cerâmica", "quantity": 2 },
-          { "name": "Tecido Kevlar", "quantity": 6 },
-          { "name": "Fivelas Militares", "quantity": 4 }
+          { "name": "Artefato Bateria", "quantity": 3 },
+          { "name": "Bateria Militar 6-STEN-140-M", "quantity": 1 }
         ]
       },
       {
-        "id": "capacete-ward-tatico",
-        "name": "Capacete Balístico WARD com NVG",
+        "id": "colete-militar-pesado-ukm",
+        "name": "Colete Militar Pesado UKM",
         "outputQuantity": 1,
-        "category": "Capacetes",
+        "category": "Blindagens",
         "materials": [
-          { "name": "Casco de Polímero Balístico", "quantity": 1 },
-          { "name": "Módulo Óptico NVG", "quantity": 1 },
-          { "name": "Suporte de Queixo Reforçado", "quantity": 1 }
+          { "name": "Kevlar", "quantity": 3 },
+          { "name": "Pedaço de Acrílico", "quantity": 3 },
+          { "name": "Peças Metálicas", "quantity": 3 },
+          { "name": "Tecido de Fibra de Aramida", "quantity": 1 },
+          { "name": "Projeto", "quantity": 1 },
+          { "name": "Sistema de Navegação Integrada T-90", "quantity": 1 }
         ]
       },
       {
-        "id": "placa-ceramica-insert",
-        "name": "Placa Cerâmica Nível IV (Reparo)",
+        "id": "has-varta",
+        "name": "HAS VARTA",
         "outputQuantity": 1,
-        "category": "Blindagem",
+        "category": "Blindagens & Trajes WARD",
         "materials": [
-          { "name": "Composto Cerâmico", "quantity": 3 },
-          { "name": "Fibra de Aramida", "quantity": 2 }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bancada-suprimentos",
-    "name": "Bancada de Suprimentos Básicos",
-    "location": "Posto Avançado WARD",
-    "recipes": [
-      {
-        "id": "medkit-militar",
-        "name": "Medkit Militar WARD",
-        "outputQuantity": 1,
-        "category": "Suprimentos",
-        "materials": [
-          { "name": "Bandage", "quantity": 2 },
-          { "name": "Medicine", "quantity": 1 },
-          { "name": "Chemical", "quantity": 1 }
+          { "name": "Kevlar", "quantity": 3 },
+          { "name": "Pedaço de Acrílico", "quantity": 3 },
+          { "name": "Peças Metálicas", "quantity": 3 },
+          { "name": "Tecido de Fibra de Aramida", "quantity": 1 },
+          { "name": "Projeto", "quantity": 1 },
+          { "name": "Sistema de Navegação Integrada T-90", "quantity": 1 }
         ]
       },
       {
-        "id": "bandage",
-        "name": "Bandagem Estéril",
-        "outputQuantity": 2,
-        "category": "Suprimentos",
+        "id": "ai-2-militar",
+        "name": "AI-2 MILITAR",
+        "outputQuantity": 1,
+        "category": "Médico & Suprimentos",
         "materials": [
-          { "name": "Tecido", "quantity": 3 },
-          { "name": "Antisséptico", "quantity": 1 }
+          { "name": "Kit Médico AI-2", "quantity": 1 },
+          { "name": "Pilha de Remédios Preservados", "quantity": 1 }
         ]
       },
       {
-        "id": "filtro-respirador",
-        "name": "Filtro de Máscara de Gás (Anti-Rad/Tóxicos)",
+        "id": "svd",
+        "name": "Fuzil SVD Sniper",
         "outputQuantity": 1,
-        "category": "Equipamento",
+        "category": "Fuzis de Precisão",
         "materials": [
-          { "name": "Carvão Ativado", "quantity": 2 },
-          { "name": "Membrana Filtrante", "quantity": 1 },
-          { "name": "Carcaça Plástica", "quantity": 1 }
+          { "name": "Fuzil SKS", "quantity": 1 },
+          { "name": "Fuzil SKS Tático", "quantity": 1 },
+          { "name": "Peças de Armas", "quantity": 8 },
+          { "name": "Sistema de Navegação Integrada T-90", "quantity": 1 }
+        ]
+      },
+      {
+        "id": "malyulka",
+        "name": "Malyulka",
+        "outputQuantity": 1,
+        "category": "Armas Especiais",
+        "materials": [
+          { "name": "Desenho Técnico para 5.45x39", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 3 },
+          { "name": "Peças de Armas", "quantity": 3 },
+          { "name": "Pólvora Eagle", "quantity": 2 },
+          { "name": "Processador Programável Virtex", "quantity": 1 },
+          { "name": "Capacitores", "quantity": 3 }
+        ]
+      },
+      {
+        "id": "m7",
+        "name": "Fuzil M7",
+        "outputQuantity": 1,
+        "category": "Fuzis de Assalto",
+        "materials": [
+          { "name": "Desenho Técnico para 7.62x54", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 2 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 },
+          { "name": "Projétil OFZ 30x165mm", "quantity": 1 },
+          { "name": "Capacitores", "quantity": 3 }
+        ]
+      },
+      {
+        "id": "ak15",
+        "name": "Fuzil AK-15",
+        "outputQuantity": 1,
+        "category": "Fuzis de Assalto",
+        "materials": [
+          { "name": "Desenho Técnico para 5.45x39", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 2 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 },
+          { "name": "Projétil OFZ 30x165mm", "quantity": 1 },
+          { "name": "Capacitores", "quantity": 3 }
+        ]
+      },
+      {
+        "id": "ak",
+        "name": "Fuzil AK Clássico",
+        "outputQuantity": 1,
+        "category": "Fuzis de Assalto",
+        "materials": [
+          { "name": "Desenho Técnico para 7.62x54", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 2 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 },
+          { "name": "Projétil OFZ 30x165mm", "quantity": 1 },
+          { "name": "Capacitores", "quantity": 3 }
+        ]
+      },
+      {
+        "id": "asval",
+        "name": "Fuzil AS VAL Silenciado",
+        "outputQuantity": 1,
+        "category": "Armas Especiais",
+        "materials": [
+          { "name": "Desenho Técnico para 9x39", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 2 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 },
+          { "name": "Projétil OFZ 30x165mm", "quantity": 1 },
+          { "name": "Capacitores", "quantity": 3 }
+        ]
+      },
+      {
+        "id": "vihkir",
+        "name": "Fuzil Vihkir SR-3M",
+        "outputQuantity": 1,
+        "category": "Armas Especiais",
+        "materials": [
+          { "name": "Desenho Técnico para 9x39", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 2 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 },
+          { "name": "Projétil OFZ 30x165mm", "quantity": 1 },
+          { "name": "Capacitores", "quantity": 3 }
+        ]
+      },
+      {
+        "id": "groza-1",
+        "name": "Fuzil Groza-1 (OTs-14)",
+        "outputQuantity": 1,
+        "category": "Fuzis Bullpup",
+        "materials": [
+          { "name": "Desenho Técnico para 7.62x54", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 2 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 },
+          { "name": "Projétil OFZ 30x165mm", "quantity": 1 },
+          { "name": "Capacitores", "quantity": 3 }
+        ]
+      },
+      {
+        "id": "groza-2",
+        "name": "Fuzil Groza-2 (OTs-14-4A)",
+        "outputQuantity": 1,
+        "category": "Fuzis Bullpup",
+        "materials": [
+          { "name": "Desenho Técnico para 7.62x54", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 2 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 },
+          { "name": "Projétil OFZ 30x165mm", "quantity": 1 },
+          { "name": "Capacitores", "quantity": 3 }
+        ]
+      },
+      {
+        "id": "ak-tatica",
+        "name": "AK Tática Custom",
+        "outputQuantity": 1,
+        "category": "Fuzis de Assalto",
+        "materials": [
+          { "name": "Desenho Técnico para 5.45x39", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 1 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 }
+        ]
+      },
+      {
+        "id": "a545",
+        "name": "Fuzil A-545 (KORD 6P67)",
+        "outputQuantity": 1,
+        "category": "Fuzis de Assalto",
+        "materials": [
+          { "name": "Desenho Técnico para 5.45x39", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 1 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 }
+        ]
+      },
+      {
+        "id": "aek-971",
+        "name": "Fuzil AEK-971",
+        "outputQuantity": 1,
+        "category": "Fuzis de Assalto",
+        "materials": [
+          { "name": "Desenho Técnico para 5.45x39", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 1 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 }
         ]
       }
     ]
