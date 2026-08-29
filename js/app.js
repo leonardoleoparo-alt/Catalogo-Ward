@@ -1,6 +1,6 @@
 /**
  * WARD // INTERNAL OPERATIONS NETWORK (ВАРТА // SIRCAA)
- * Operational Terminal Controller — S.T.A.L.K.E.R. 2 Heart of Chornobyl
+ * Operational Terminal Controller with Loner Reputation & Tier Multipliers
  */
 
 class WardCommandTerminal {
@@ -14,6 +14,7 @@ class WardCommandTerminal {
     this.activeSection = 'dashboard'; // dashboard | crafting | vendors | ward-prices | map | personnel | documents
     this.selectedStationId = null;
     this.selectedVendorId = null;
+    this.selectedLonerTier = 'base'; // 'base' | 'tier1' | 'tier2' | 'tier3' | 'tier4' | 'tier5'
     this.searchQuery = '';
   }
 
@@ -231,13 +232,31 @@ class WardCommandTerminal {
   }
 
   /* ==========================================================================
-     3. VENDORS & WARD ARSENAL
+     3. VENDORS & LONER TIER SYSTEM
      ========================================================================== */
+  calculateLonerPrice(basePrice, tier) {
+    switch (tier) {
+      case 'tier1': // 50~99 REP: 3x
+        return basePrice * 3;
+      case 'tier2': // 100~299 REP: 2x
+        return basePrice * 2;
+      case 'tier3': // 300~499 REP: +75%
+        return Math.round(basePrice * 1.75);
+      case 'tier4': // 500~999 REP: +50%
+        return Math.round(basePrice * 1.5);
+      case 'tier5': // 1000+ REP: +25%
+        return Math.round(basePrice * 1.25);
+      default: // base WARD
+        return basePrice;
+    }
+  }
+
   renderVendors() {
     const cardsContainer = document.getElementById('vendors-selector-cards');
     const tableContainer = document.getElementById('vendors-inventory-table');
     if (!cardsContainer || !tableContainer) return;
 
+    // Vendor Selection Units
     cardsContainer.innerHTML = this.vendorsData.map(v => {
       const active = v.id === this.selectedVendorId ? 'active' : '';
       return `
@@ -264,37 +283,123 @@ class WardCommandTerminal {
       return this.normalize(it.name).includes(q) || this.normalize(it.category).includes(q);
     });
 
+    const isWardVendor = currentVendor.id === 'ward-sul' || currentVendor.id.includes('ward');
+
     tableContainer.innerHTML = `
       <div style="padding:1.25rem; background:var(--ward-inset); border-bottom:1px solid var(--ward-border);">
         <h3 style="font-size:1.2rem; font-weight:800; color:#fff;"><i class="fas fa-warehouse" style="color:var(--ward-orange);"></i> ${currentVendor.name}</h3>
         <div style="font-size:0.8rem; color:var(--ward-orange-bright);"><i class="fas fa-location-dot"></i> ${currentVendor.location}</div>
       </div>
 
+      ${isWardVendor ? `
+        <!-- Loner Reputation & Tier Interactive Bar -->
+        <div class="loner-tier-control-panel">
+          <div class="loner-tier-label">
+            <i class="fas fa-user-tag" style="color:var(--ward-orange);"></i>
+            <span>TABELA DE PREÇOS POR REPUTAÇÃO // CLASSIFICAÇÃO LONER:</span>
+          </div>
+
+          <div class="loner-tier-buttons-grid">
+            <button class="tier-selector-btn ${this.selectedLonerTier === 'base' ? 'active' : ''}" data-tier="base">
+              <strong>OFICIAL WARD</strong>
+              <span>Preço Base (1x)</span>
+            </button>
+            <button class="tier-selector-btn ${this.selectedLonerTier === 'tier1' ? 'active' : ''}" data-tier="tier1">
+              <strong>TIER 1 (50~99 REP)</strong>
+              <span>Preço: 3x (300%)</span>
+            </button>
+            <button class="tier-selector-btn ${this.selectedLonerTier === 'tier2' ? 'active' : ''}" data-tier="tier2">
+              <strong>TIER 2 (100~299 REP)</strong>
+              <span>Preço: 2x (200%)</span>
+            </button>
+            <button class="tier-selector-btn ${this.selectedLonerTier === 'tier3' ? 'active' : ''}" data-tier="tier3">
+              <strong>TIER 3 (300~499 REP)</strong>
+              <span>Preço: +75% (1.75x)</span>
+            </button>
+            <button class="tier-selector-btn ${this.selectedLonerTier === 'tier4' ? 'active' : ''}" data-tier="tier4">
+              <strong>TIER 4 (500~999 REP)</strong>
+              <span>Preço: +50% (1.5x)</span>
+            </button>
+            <button class="tier-selector-btn ${this.selectedLonerTier === 'tier5' ? 'active' : ''}" data-tier="tier5">
+              <strong>TIER 5 (1000+ REP)</strong>
+              <span>Preço: +25% (1.25x)</span>
+            </button>
+          </div>
+
+          <!-- Tier Release Guidelines Panel -->
+          <div class="tier-guidelines-box">
+            <div style="font-weight:800; color:var(--ward-orange); margin-bottom:0.4rem; font-size:0.75rem;">
+              <i class="fas fa-clipboard-list"></i> DIRETRIZ DE LIBERAÇÃO DE VENDAS PARA LONERS POR TIER:
+            </div>
+            <ul class="tier-guidelines-list">
+              <li><strong>Tier 1:</strong> Pistolas, Facas, Medicinas e Filtro de 1ª geração.</li>
+              <li><strong>Tier 2:</strong> Pistolas, Submetralhadoras, Espingardas (até 5k), Facas, Medicinas, Utensílios, Capacetes (até 4k), Coletes (4k), Máscaras, Filtros (até 2ª geração) e Mochilas.</li>
+              <li><strong>Tier 3:</strong> Pistolas, Submetralhadoras, Espingardas (até 5k), Fuzis (até 13k), Rifle SKS, Facas, Anexos, Medicinas, Utensílios, Kits para reparo (EXCETO D), Capacetes (até 5k), Coletes (até 5k), Máscaras, Filtros (até 4ª geração) e Mochilas.</li>
+              <li><strong>Tier 4:</strong> Pistolas, Submetralhadoras, Espingardas (até 20k), Fuzis (até 15k), Rifle SKS, Facas, Anexos, Medicinas, Utensílios, Kits para reparo, Capacetes (todos), Coletes (todos), Máscaras, Filtros e Mochilas.</li>
+              <li><strong>Tier 5:</strong> Pistolas, Submetralhadoras, Espingardas, Fuzis, Rifle SKS, Facas, Anexos, Medicinas, Utensílios, Kits para reparo, Capacetes, Coletes, Máscaras, Filtros, Mochilas e Miras.</li>
+            </ul>
+          </div>
+        </div>
+      ` : ''}
+
       <table class="ward-military-table">
         <thead>
           <tr>
             <th>Item / Equipamento</th>
-            <th>Designação</th>
-            <th style="text-align:right;">Preço em Rublos</th>
+            <th>Categoria</th>
+            <th>Status / Disponibilidade</th>
+            <th style="text-align:right;">
+              ${this.selectedLonerTier === 'base' ? 'Preço Base (₽)' : `Preço Loner [${this.selectedLonerTier.toUpperCase()}] (₽)`}
+            </th>
           </tr>
         </thead>
         <tbody>
           ${filtered.length === 0 ? `
             <tr>
-              <td colspan="3" style="text-align:center; padding:2.5rem; color:var(--text-dim);">
+              <td colspan="4" style="text-align:center; padding:2.5rem; color:var(--text-dim);">
                 [ NENHUM ITEM DISPONÍVEL NO ESTOQUE ]
               </td>
             </tr>
-          ` : filtered.map(it => `
-            <tr>
-              <td style="font-weight:700; color:#ffffff;">${it.name}</td>
-              <td><span class="recipe-category-pill">${it.category}</span></td>
-              <td class="rouble-price-tag" style="text-align:right;">${this.formatRoubles(it.price)}</td>
-            </tr>
-          `).join('')}
+          ` : filtered.map(it => {
+            const isNoLoner = it.noLoner === true;
+            const finalPrice = this.calculateLonerPrice(it.price, isWardVendor ? this.selectedLonerTier : 'base');
+
+            return `
+              <tr>
+                <td style="font-weight:700; color:#ffffff;">
+                  ${it.name}
+                  ${isNoLoner ? `<span class="no-loner-pill">EXCLUSIVO WARD // NÃO VENDE PARA LONER</span>` : ''}
+                </td>
+                <td><span class="recipe-category-pill">${it.category}</span></td>
+                <td>
+                  ${isNoLoner ? `
+                    <span style="color:#ef4444; font-size:0.75rem; font-weight:700;">RESTRITO WARD</span>
+                  ` : `
+                    <span style="color:#22c55e; font-size:0.75rem; font-weight:700;">LIBERADO (CONFORME TIER)</span>
+                  `}
+                </td>
+                <td class="rouble-price-tag" style="text-align:right;">
+                  ${isNoLoner && this.selectedLonerTier !== 'base' ? `
+                    <span style="color:#ef4444; font-size:0.8rem;">INDISPONÍVEL P/ LONERS</span>
+                  ` : `
+                    ${this.formatRoubles(finalPrice)}
+                    ${this.selectedLonerTier !== 'base' && !isNoLoner ? `<div style="font-size:0.7rem; color:var(--text-dim); font-weight:normal;">(Base: ${this.formatRoubles(it.price)})</div>` : ''}
+                  `}
+                </td>
+              </tr>
+            `;
+          }).join('')}
         </tbody>
       </table>
     `;
+
+    // Bind Tier button clicks
+    tableContainer.querySelectorAll('.tier-selector-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        this.selectedLonerTier = e.currentTarget.getAttribute('data-tier');
+        this.renderVendors();
+      });
+    });
   }
 
   /* ==========================================================================
@@ -359,7 +464,7 @@ class WardCommandTerminal {
      5. TACTICAL SECTOR MAP
      ========================================================================== */
   renderTacticalMap() {
-    // Map is rendered statically in HTML with dynamic status updates
+    // Rendered via HTML grid
   }
 
   /* ==========================================================================

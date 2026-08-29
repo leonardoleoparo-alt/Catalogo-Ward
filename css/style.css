@@ -683,6 +683,104 @@ body::before {
   color: var(--ward-orange-bright);
 }
 
+.no-loner-pill {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  padding: 0.15rem 0.45rem;
+  margin-left: 0.5rem;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+}
+
+/* Loner Tier Control Panel & Guidelines */
+.loner-tier-control-panel {
+  background: var(--ward-inset);
+  border-bottom: 1px solid var(--ward-border);
+  padding: 1.25rem;
+}
+
+.loner-tier-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: 0.08em;
+}
+
+.loner-tier-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tier-selector-btn {
+  background: var(--ward-panel);
+  border: 1px solid var(--ward-border);
+  padding: 0.65rem 0.75rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: all 0.12s ease;
+  font-family: var(--font-mono);
+}
+
+.tier-selector-btn strong {
+  font-size: 0.75rem;
+  color: #ffffff;
+}
+
+.tier-selector-btn span {
+  font-size: 0.68rem;
+  color: var(--ward-orange);
+  margin-top: 0.15rem;
+}
+
+.tier-selector-btn:hover {
+  background: var(--ward-panel-hover);
+  border-color: var(--ward-border-bright);
+}
+
+.tier-selector-btn.active {
+  background: #241e17;
+  border-color: var(--ward-orange);
+  box-shadow: inset 0 0 10px var(--ward-orange-glow);
+}
+
+.tier-selector-btn.active strong {
+  color: var(--ward-orange-bright);
+}
+
+.tier-guidelines-box {
+  background: rgba(14, 18, 15, 0.9);
+  border: 1px dashed var(--ward-border-bright);
+  padding: 0.85rem 1rem;
+  font-size: 0.75rem;
+}
+
+.tier-guidelines-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.tier-guidelines-list li strong {
+  color: var(--ward-orange-bright);
+}
+
+
 /* ==========================================================================
    MODULE 4: WARD BUYING PRICES (REQUISITIONS & MUTANT PARTS)
    ========================================================================== */

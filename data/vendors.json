@@ -1,26 +1,99 @@
 [
   {
-    "id": "ward-armory",
-    "name": "Intendência & Arsenal WARD",
-    "role": "Oficial de Logística e Armamento WARD",
-    "location": "Base Operacional Central WARD",
+    "id": "ward-sul",
+    "name": "Vendor WARD Sul",
+    "role": "Posto Avançado de Suprimentos e Arsenal WARD",
+    "location": "Base Operacional Sul WARD",
     "items": [
-      { "name": "Fuzil de Assalto WARD Spec-Ops (5.56mm)", "category": "Armas", "price": 85000 },
-      { "name": "Fuzil AK-74M Militar (5.45mm)", "category": "Armas", "price": 42000 },
-      { "name": "Pistola Fort-12 Militar (9x18mm)", "category": "Armas", "price": 8500 },
-      { "name": "Espingarda Tática Mossberg 590", "category": "Armas", "price": 26000 },
-      { "name": "Colete Balístico Pesado WARD Mk-4", "category": "Coletes", "price": 65000 },
-      { "name": "Colete de Patrulha Tático WARD", "category": "Coletes", "price": 38000 },
-      { "name": "Capacete Balístico com Visor NVG", "category": "Capacetes", "price": 45000 },
-      { "name": "Capacete Tático de Kevlar Sfera-08", "category": "Capacetes", "price": 28000 },
-      { "name": "Máscara de Gás Militar M-40", "category": "Equipamento Básico", "price": 12000 },
-      { "name": "Mochila Tática de Campanha (50kg)", "category": "Equipamento Básico", "price": 9500 },
-      { "name": "Lanterna Tática de Arma", "category": "Equipamento Básico", "price": 3500 },
-      { "name": "Medkit Militar WARD", "category": "Suprimentos Básicos", "price": 4500 },
-      { "name": "Bandagem Estéril (Pacote 3un)", "category": "Suprimentos Básicos", "price": 1200 },
-      { "name": "Caixa de Munição 5.56x45mm AP (60un)", "category": "Munição", "price": 6000 },
-      { "name": "Caixa de Munição 5.45x39mm AP (60un)", "category": "Munição", "price": 4800 },
-      { "name": "Caixa de Munição 9x18mm (50un)", "category": "Munição", "price": 1800 }
+      { "name": "Traje HAS", "category": "Trajes", "price": 45000, "noLoner": true },
+      { "name": "Armadura Pesada PSZ-20 (AZUL)", "category": "Trajes", "price": 40000, "noLoner": true },
+      { "name": "Armadura Média PSZ-20 (AZUL)", "category": "Trajes", "price": 25000, "noLoner": true },
+      { "name": "Armadura Pesada PSZ-20 (Branca)", "category": "Trajes", "price": 35000, "noLoner": true },
+      { "name": "Armadura Média PSZ-20 (Branca)", "category": "Trajes", "price": 25000, "noLoner": true },
+      { "name": "Traje Suit Freedom", "category": "Trajes", "price": 15000, "noLoner": true },
+
+      { "name": "Capacete HAS", "category": "Capacetes", "price": 10000, "noLoner": true },
+      { "name": "Capacete Sphere 20b (PSZ-20) Azul", "category": "Capacetes", "price": 15000, "noLoner": true },
+      { "name": "Capacete Sphere 20b (PSZ-20) Branco", "category": "Capacetes", "price": 15000, "noLoner": true },
+
+      { "name": "Máscara de Gás Bulat", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara PMK-20", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara de Gás Berill", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara de Gás VB", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara XM40", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara XM-40", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara Exponenta", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara de Gás KDS", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara de Gás KIP5g P2 LONER", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara de Gás PFBp1", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara de Gás KIP5g P2 FREEDOM", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara GP-10M", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara GP-10", "category": "Máscaras", "price": 5000, "noLoner": false },
+
+      { "name": "Bolsa de Viajante (60 Slots)", "category": "Mochilas", "price": 4000, "noLoner": false },
+      { "name": "Mochila Cúpula Varta (75 Slots)", "category": "Mochilas", "price": 8500, "noLoner": false },
+      { "name": "Mochila de Operador (70 Slots)", "category": "Mochilas", "price": 5000, "noLoner": false },
+      { "name": "Mochila Obama-21 (80 Slots)", "category": "Mochilas", "price": 8500, "noLoner": false },
+      { "name": "Mochila Verdansk (90 Slots)", "category": "Mochilas", "price": 9000, "noLoner": false },
+
+      { "name": "Fuzil Vikhir SR-3M", "category": "Fuzis", "price": 30000, "noLoner": false },
+      { "name": "Fuzil AK Tática", "category": "Fuzis", "price": 15000, "noLoner": false },
+      { "name": "Fuzil AN-94 Abakan", "category": "Fuzis", "price": 17000, "noLoner": false },
+
+      { "name": "Fuzil SKS Tático", "category": "Rifles", "price": 15000, "noLoner": false },
+
+      { "name": "Espingarda Saiga Maximus", "category": "Espingardas", "price": 30000, "noLoner": false },
+      { "name": "Espingarda Vepr-12", "category": "Espingardas", "price": 28000, "noLoner": false },
+      { "name": "Espingarda Baikal MP-153", "category": "Espingardas", "price": 12000, "noLoner": false },
+      { "name": "Espingarda MP-153 Curto", "category": "Espingardas", "price": 12000, "noLoner": false },
+
+      { "name": "Submetralhadora PP-2000", "category": "Submetralhadoras", "price": 13000, "noLoner": false },
+      { "name": "Submetralhadora SR-2M Veresk", "category": "Submetralhadoras", "price": 13000, "noLoner": false },
+      { "name": "Submetralhadora PP-19 Bizon", "category": "Submetralhadoras", "price": 9000, "noLoner": false },
+      { "name": "Submetralhadora PP-91 Kedr", "category": "Submetralhadoras", "price": 9000, "noLoner": false },
+      { "name": "Submetralhadora RAK-37", "category": "Submetralhadoras", "price": 1000, "noLoner": false },
+
+      { "name": "Pistola Taurus Raging Bull", "category": "Pistolas", "price": 2250, "noLoner": false },
+      { "name": "Pistola SIP-M M200", "category": "Pistolas", "price": 1350, "noLoner": false },
+      { "name": "Pistola GSh-18", "category": "Pistolas", "price": 1200, "noLoner": false },
+      { "name": "Pistola Fort-17", "category": "Pistolas", "price": 1050, "noLoner": false },
+      { "name": "Pistola Automática APS Stechkin", "category": "Pistolas", "price": 825, "noLoner": false },
+      { "name": "Pistola PM Makarov", "category": "Pistolas", "price": 750, "noLoner": false },
+      { "name": "Pistola Sinalizadora", "category": "Pistolas", "price": 300, "noLoner": false },
+
+      { "name": "Hemodiálise Anti-Radiação", "category": "Medicinas", "price": 7500, "noLoner": false },
+      { "name": "Comprimidos Experimentais", "category": "Medicinas", "price": 7500, "noLoner": false },
+      { "name": "Rad-Protetor Roxo", "category": "Medicinas", "price": 6000, "noLoner": false },
+      { "name": "Kit Médico AI-2 (Militar)", "category": "Medicinas", "price": 6000, "noLoner": false },
+      { "name": "Kit Médico AI-2 (Civil)", "category": "Medicinas", "price": 2000, "noLoner": false },
+      { "name": "Potássio Anti-Radiação", "category": "Medicinas", "price": 4000, "noLoner": false },
+      { "name": "Mexamina Anti-Radiação", "category": "Medicinas", "price": 5000, "noLoner": false },
+      { "name": "Diazepam", "category": "Medicinas", "price": 1700, "noLoner": false },
+      { "name": "Bolsa de Solução Salina IV", "category": "Medicinas", "price": 1600, "noLoner": false },
+      { "name": "Rape Koru", "category": "Medicinas", "price": 1500, "noLoner": false },
+      { "name": "Ibuprofeno", "category": "Medicinas", "price": 1400, "noLoner": false },
+      { "name": "Ematogel", "category": "Medicinas", "price": 1200, "noLoner": false },
+      { "name": "Medi-Kit Padrão", "category": "Medicinas", "price": 1000, "noLoner": false },
+      { "name": "Bandagem Simples", "category": "Medicinas", "price": 50, "noLoner": false },
+
+      { "name": "Kit de Reparos Tipo D", "category": "Kits para Reparos", "price": 25000, "noLoner": false },
+      { "name": "Kit de Reparos Tipo C", "category": "Kits para Reparos", "price": 1300, "noLoner": false },
+      { "name": "Kit de Reparos Tipo B", "category": "Kits para Reparos", "price": 7500, "noLoner": false },
+      { "name": "Kit de Reparos Tipo A", "category": "Kits para Reparos", "price": 3500, "noLoner": false },
+      { "name": "Kit para Limpeza de Supressores", "category": "Kits para Reparos", "price": 25000, "noLoner": false },
+      { "name": "Kit de Reparo para Miras", "category": "Kits para Reparos", "price": 7000, "noLoner": false },
+      { "name": "Spray para Limpeza de Carregadores", "category": "Kits para Reparos", "price": 5000, "noLoner": false },
+      { "name": "Kit de Pedras de Amolar", "category": "Kits para Reparos", "price": 150, "noLoner": false },
+
+      { "name": "Granada de Fumaça 1-M8", "category": "Granadas", "price": 3000, "noLoner": false },
+
+      { "name": "Capacete Balístico", "category": "Trajes Loners", "price": 16000, "noLoner": false },
+      { "name": "Capacete Bulat-B", "category": "Trajes Loners", "price": 16000, "noLoner": false },
+      { "name": "Capacete SND8 Mercenário 1", "category": "Trajes Loners", "price": 11000, "noLoner": false },
+      { "name": "Capacete SND8 Mercenário 2", "category": "Trajes Loners", "price": 11000, "noLoner": false },
+      { "name": "Capacete de Tanquista", "category": "Trajes Loners", "price": 2000, "noLoner": false },
+      { "name": "Colete STR_Vest6b5_green01", "category": "Trajes Loners", "price": 9000, "noLoner": false },
+      { "name": "Colete Mercenário (Merc)", "category": "Trajes Loners", "price": 3000, "noLoner": false }
     ]
   },
   {
@@ -29,11 +102,9 @@
     "role": "Comerciante do Cordão",
     "location": "Bunker Subterrâneo - Cordão",
     "items": [
-      { "name": "Pistola Makarov PM", "category": "Armas", "price": 4500 },
-      { "name": "Jaqueta de Couro Básica", "category": "Vestimenta", "price": 6000 },
-      { "name": "Bandagem Simples", "category": "Suprimentos Básicos", "price": 450 },
-      { "name": "Ração Militar (MRE)", "category": "Suprimentos Básicos", "price": 850 },
-      { "name": "Munição 9x18mm Pst (50un)", "category": "Munição", "price": 1200 }
+      { "name": "Pistola PM Makarov", "category": "Pistolas", "price": 4500, "noLoner": false },
+      { "name": "Bandagem Simples", "category": "Medicinas", "price": 450, "noLoner": false },
+      { "name": "Ração Militar (MRE)", "category": "Medicinas", "price": 850, "noLoner": false }
     ]
   },
   {
@@ -42,23 +113,9 @@
     "role": "Negociante do Bar 100 Rads",
     "location": "Rostok - Território Neutro",
     "items": [
-      { "name": "Fuzil AK-74M", "category": "Armas", "price": 28000 },
-      { "name": "Colete Stalker Sunrise", "category": "Coletes", "price": 35000 },
-      { "name": "Capacete de Aço Soviético", "category": "Capacetes", "price": 11000 },
-      { "name": "Munição 5.45x39mm FMJ (60un)", "category": "Munição", "price": 3400 },
-      { "name": "Detector de Anomalias Bear", "category": "Equipamento", "price": 12000 }
-    ]
-  },
-  {
-    "id": "hermann",
-    "name": "Prof. Hermann",
-    "role": "Bunker Científico",
-    "location": "Yanov / Júpiter",
-    "items": [
-      { "name": "Traje Científico SSP-99M", "category": "Trajes", "price": 75000 },
-      { "name": "Estimulante Anti-Radiação (Rad-X)", "category": "Suprimentos", "price": 3800 },
-      { "name": "Bloqueador Psiônico W-2", "category": "Suprimentos", "price": 5500 },
-      { "name": "Detector de Artefatos Veles", "category": "Equipamento", "price": 32000 }
+      { "name": "Fuzil AK-74M", "category": "Fuzis", "price": 28000, "noLoner": false },
+      { "name": "Colete Stalker Sunrise", "category": "Trajes Loners", "price": 35000, "noLoner": false },
+      { "name": "Detector de Anomalias Bear", "category": "Kits para Reparos", "price": 12000, "noLoner": false }
     ]
   }
 ]
