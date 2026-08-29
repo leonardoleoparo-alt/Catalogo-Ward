@@ -1,0 +1,57 @@
+[
+  {
+    "id": "bandage",
+    "name": "Bandage",
+    "category": "medico",
+    "description": "Curativo simples utilizado para estancar pequenos sangramentos e recuperar vida básica.",
+    "buyPrice": 900,
+    "sellPrice": 450,
+    "icon": "fa-bandage",
+    "recipe": null,
+    "tags": ["cura", "primeiros-socorros", "sangramento"],
+    "notes": "Pode ser encontrado em farmácias e kits médicos espalhados pelo mapa."
+  },
+  {
+    "id": "medicine",
+    "name": "Medicine",
+    "category": "medico",
+    "description": "Frasco com remédio concentrado para tratamento de ferimentos médios e infecções.",
+    "buyPrice": 2200,
+    "sellPrice": 1100,
+    "icon": "fa-pills",
+    "recipe": null,
+    "tags": ["cura", "antidoto", "farmacia"],
+    "notes": "Usado diretamente ou como ingrediente em kits médicos cirúrgicos."
+  },
+  {
+    "id": "chemical",
+    "name": "Chemical",
+    "category": "materiais",
+    "description": "Reagente químico refinado utilizado na produção farmacêutica e em compostos bélicos.",
+    "buyPrice": 1200,
+    "sellPrice": 600,
+    "icon": "fa-flask-vial",
+    "recipe": null,
+    "tags": ["reagente", "quimico", "crafting"],
+    "notes": "Coletado em laboratórios e indústrias químicas abandonadas."
+  },
+  {
+    "id": "advanced-medkit",
+    "name": "Advanced Medkit",
+    "category": "medico",
+    "description": "Kit médico completo de nível militar capaz de restaurar totalmente a saúde e tratar traumas graves.",
+    "buyPrice": 15000,
+    "sellPrice": 8000,
+    "icon": "fa-briefcase-medical",
+    "recipe": {
+      "outputQuantity": 1,
+      "materials": [
+        { "itemId": "bandage", "quantity": 2 },
+        { "itemId": "medicine", "quantity": 1 },
+        { "itemId": "chemical", "quantity": 1 }
+      ]
+    },
+    "tags": ["cura-avancada", "vital", "kit-cirurgico"],
+    "notes": "Item essencial para incursões de alto risco."
+  }
+]

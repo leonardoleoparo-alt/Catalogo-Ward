@@ -1,0 +1,133 @@
+[
+  {
+    "id": "bancada-medica",
+    "name": "Bancada Médica / Laboratório",
+    "location": "Posto Avançado WARD - Setor Sul",
+    "description": "Estação esterilizada equipada com centrífugas e compostos químicos para sintetização de medicamentos.",
+    "recipes": [
+      {
+        "id": "advanced-medkit",
+        "name": "Advanced Medkit",
+        "outputQuantity": 1,
+        "category": "Médico",
+        "materials": [
+          { "name": "Bandage", "quantity": 2 },
+          { "name": "Medicine", "quantity": 1 },
+          { "name": "Chemical", "quantity": 1 }
+        ],
+        "notes": "Trata traumas graves, hemorragias e restaura 100% de vitalidade."
+      },
+      {
+        "id": "antirad-booster",
+        "name": "Estimulante Anti-Radiação (Rad-X)",
+        "outputQuantity": 1,
+        "category": "Médico",
+        "materials": [
+          { "name": "Purified Water", "quantity": 1 },
+          { "name": "Chemical", "quantity": 2 },
+          { "name": "Herb Extract", "quantity": 1 }
+        ],
+        "notes": "Reduz 500 mSv de contaminação radioativa acumulada."
+      },
+      {
+        "id": "psi-blocker",
+        "name": "Bloqueador Psiônico W-2",
+        "outputQuantity": 1,
+        "category": "Médico",
+        "materials": [
+          { "name": "Medicine", "quantity": 2 },
+          { "name": "Chemical", "quantity": 3 },
+          { "name": "Alcohol", "quantity": 1 }
+        ],
+        "notes": "Proteção temporária contra emissões de Controllers e campos Psi."
+      }
+    ]
+  },
+  {
+    "id": "bancada-armeiro",
+    "name": "Bancada do Armeiro",
+    "location": "Oficina Técnica da Base WARD",
+    "description": "Ferramental pesado, torno mecânico e prensas para modificação e montagem bélica.",
+    "recipes": [
+      {
+        "id": "ammo-545-ap",
+        "name": "Caixa 5.45x39mm Perfurante (60un)",
+        "outputQuantity": 1,
+        "category": "Munição",
+        "materials": [
+          { "name": "Scrap Metal", "quantity": 4 },
+          { "name": "Gunpowder", "quantity": 2 },
+          { "name": "Lead Ingot", "quantity": 1 }
+        ],
+        "notes": "Projéteis com ponta de tungstênio para penetração de blindagem nível IV."
+      },
+      {
+        "id": "tactical-silencer",
+        "name": "Supressor Tático Multicalibre",
+        "outputQuantity": 1,
+        "category": "Acessórios",
+        "materials": [
+          { "name": "Steel Tube", "quantity": 1 },
+          { "name": "Scrap Metal", "quantity": 3 },
+          { "name": "Rubber Gasket", "quantity": 2 }
+        ],
+        "notes": "Reduz assinatura sonora de disparo em 80%."
+      },
+      {
+        "id": "reinforced-plate",
+        "name": "Placa Cerâmica Balística WARD",
+        "outputQuantity": 1,
+        "category": "Blindagem",
+        "materials": [
+          { "name": "Kevlar Sheet", "quantity": 2 },
+          { "name": "Steel Ingot", "quantity": 2 },
+          { "name": "Resin", "quantity": 1 }
+        ],
+        "notes": "Inserto balístico para coletes táticos de intervenção."
+      }
+    ]
+  },
+  {
+    "id": "bancada-campo",
+    "name": "Bancada Improvisada de Campo",
+    "location": "Acampamentos de Stalkers e Esconderijos",
+    "description": "Mesa rústica com ferramentas manuais básicas encontrada em abrigos abandonados.",
+    "recipes": [
+      {
+        "id": "bandage",
+        "name": "Bandagem Estéril",
+        "outputQuantity": 2,
+        "category": "Médico",
+        "materials": [
+          { "name": "Cloth", "quantity": 3 },
+          { "name": "Antiseptic", "quantity": 1 }
+        ],
+        "notes": "Estanca sangramentos rápidos."
+      },
+      {
+        "id": "molotov",
+        "name": "Coquetel Molotov da Zona",
+        "outputQuantity": 1,
+        "category": "Explosivos",
+        "materials": [
+          { "name": "Glass Bottle", "quantity": 1 },
+          { "name": "Fuel", "quantity": 1 },
+          { "name": "Cloth", "quantity": 1 }
+        ],
+        "notes": "Arma incendiária eficaz contra ninhos de mutantes."
+      },
+      {
+        "id": "improvised-battery",
+        "name": "Bateria Improvisada",
+        "outputQuantity": 1,
+        "category": "Utilidades",
+        "materials": [
+          { "name": "Scrap Electronics", "quantity": 2 },
+          { "name": "Chemical", "quantity": 1 },
+          { "name": "Copper Wire", "quantity": 1 }
+        ],
+        "notes": "Alimenta detectores de anomalias e lanternas táticas."
+      }
+    ]
+  }
+]

@@ -1,0 +1,145 @@
+[
+  {
+    "category": "Documentos & Inteligência (Intel)",
+    "description": "Dados sigilosos, pendrives criptografados e plantas de instalações secretas da Zona.",
+    "items": [
+      {
+        "name": "Documentos Militares Classificados (X-Lab)",
+        "wardPays": 25000,
+        "unit": "₽",
+        "priority": "MÁXIMA",
+        "notes": "Relatórios de pesquisa dos laboratórios subterrâneos soviéticos."
+      },
+      {
+        "name": "Pendrive Criptografado de Operador",
+        "wardPays": 12000,
+        "unit": "₽",
+        "priority": "ALTA",
+        "notes": "Contém logs de patrulha e frequências de rádio de facções hostis."
+      },
+      {
+        "name": "PDA de Líder de Esquadrão",
+        "wardPays": 8500,
+        "unit": "₽",
+        "priority": "ALTA",
+        "notes": "Coordenadas de rotas de anomalias e esconderijos na Zona Central."
+      },
+      {
+        "name": "Mapa Topográfico Anotado",
+        "wardPays": 4000,
+        "unit": "₽",
+        "priority": "MÉDIA",
+        "notes": "Rotas de infiltração seguras através de campos de radiação."
+      }
+    ]
+  },
+  {
+    "category": "Artefatos Anômalos",
+    "description": "Estruturas físico-químicas geradas por anomalias de alto valor científico para a WARD.",
+    "items": [
+      {
+        "name": "Coração do Oásis (Heart of Oasis)",
+        "wardPays": 80000,
+        "unit": "₽",
+        "priority": "MÁXIMA",
+        "notes": "Artefato mítico com propriedades regenerativas quânticas."
+      },
+      {
+        "name": "Artefato Moonlight",
+        "wardPays": 28000,
+        "unit": "₽",
+        "priority": "ALTA",
+        "notes": "Gera campo eletrostático que restaura stamina corporal."
+      },
+      {
+        "name": "Artefato Flash",
+        "wardPays": 18000,
+        "unit": "₽",
+        "priority": "ALTA",
+        "notes": "Coletado em campos anômalos elétricos (Electro)."
+      },
+      {
+        "name": "Artefato Meat Chunk (Pedaço de Carne)",
+        "wardPays": 9500,
+        "unit": "₽",
+        "priority": "MÉDIA",
+        "notes": "Artefato orgânico comum com leve regeneração celular."
+      },
+      {
+        "name": "Artefato Jellyfish (Água-Viva)",
+        "wardPays": 7000,
+        "unit": "₽",
+        "priority": "MÉDIA",
+        "notes": "Propriedades de absorção de radiação de baixa intensidade."
+      }
+    ]
+  },
+  {
+    "category": "Equipamentos & Tecnologia da Zona",
+    "description": "Dispositivos eletrônicos, detectores militares e blindagens capturadas.",
+    "items": [
+      {
+        "name": "Detector de Anomalias Svarog",
+        "wardPays": 45000,
+        "unit": "₽",
+        "priority": "ALTA",
+        "notes": "Protótipo militar com tela de visualização espacial de campos anômalos."
+      },
+      {
+        "name": "Módulo de Bateria Militar de Alta Densidade",
+        "wardPays": 15000,
+        "unit": "₽",
+        "priority": "MÉDIA",
+        "notes": "Fonte de energia reutilizável em exoesqueletos de combate."
+      },
+      {
+        "name": "Visor Noturno de 3ª Geração (NVG)",
+        "wardPays": 12500,
+        "unit": "₽",
+        "priority": "MÉDIA",
+        "notes": "Tecnologia óptica de infravermelho e fósforo verde."
+      },
+      {
+        "name": "Rádio Tático Militar Codificado",
+        "wardPays": 6000,
+        "unit": "₽",
+        "priority": "BAIXA",
+        "notes": "Equipamento padrão de comunicação militar da Zona."
+      }
+    ]
+  },
+  {
+    "category": "Amostras Biológicas de Mutantes",
+    "description": "Tecidos e órgãos mutantes requeridos pela divisão de pesquisa biológica da WARD.",
+    "items": [
+      {
+        "name": "Cérebro Intacto de Controller",
+        "wardPays": 35000,
+        "unit": "₽",
+        "priority": "MÁXIMA",
+        "notes": "Amostra vital para o desenvolvimento de defesas anti-emissão Psi."
+      },
+      {
+        "name": "Tentáculos de Bloodsucker",
+        "wardPays": 14000,
+        "unit": "₽",
+        "priority": "ALTA",
+        "notes": "Estruturas com bio-camuflagem e anticoagulantes potentes."
+      },
+      {
+        "name": "Mão de Borer / Burrer",
+        "wardPays": 18000,
+        "unit": "₽",
+        "priority": "ALTA",
+        "notes": "Amostras de tecido telecinético sob estudo da WARD."
+      },
+      {
+        "name": "Presa de Javali Mutante (Boar)",
+        "wardPays": 3500,
+        "unit": "₽",
+        "priority": "BAIXA",
+        "notes": "Queratina densa reforçada por deposição mineral anômala."
+      }
+    ]
+  }
+]

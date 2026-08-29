@@ -1,0 +1,27 @@
+[
+  {
+    "id": "geral",
+    "name": "Geral & Consumíveis",
+    "icon": "fas fa-box"
+  },
+  {
+    "id": "medico",
+    "name": "Médico & Cura",
+    "icon": "fas fa-heart-pulse"
+  },
+  {
+    "id": "armas",
+    "name": "Armas & Munição",
+    "icon": "fas fa-crosshairs"
+  },
+  {
+    "id": "equipamentos",
+    "name": "Equipamentos & Armaduras",
+    "icon": "fas fa-shield-halved"
+  },
+  {
+    "id": "materiais",
+    "name": "Materiais de Crafting",
+    "icon": "fas fa-cubes"
+  }
+]

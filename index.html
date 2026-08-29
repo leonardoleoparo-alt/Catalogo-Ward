@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WARD // FIELD DATABASE — Exclusion Zone Database</title>
+  <meta name="description" content="Base de dados tática da WARD na Zona de Exclusão. Receitas de crafting por bancada, inventário de comerciantes e cotação de compra WARD.">
+
+  <!-- Fontes Militares & Técnicas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <!-- Folha de Estilo Única e Otimizada -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       TERMINAL HEADER
+       ========================================================================= -->
+  <header class="terminal-header">
+    <div class="container header-row">
+      <div class="ward-brand">
+        <div class="ward-logo-box">
+          <i class="fas fa-shield-halved"></i>
+        </div>
+        <div class="ward-titles">
+          <div class="ward-main-title">WARD // FIELD DATABASE</div>
+          <div class="ward-sub-title">EXCLUSION ZONE OPERATIONAL TERMINAL &bull; SECTOR 04</div>
+        </div>
+      </div>
+
+      <div class="terminal-status-badge">
+        <span class="status-dot"></span>
+        <span>TERMINAL ONLINE // PROTOCOLO W-7</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN CONTENT
+       ========================================================================= -->
+  <main class="container">
+
+    <!-- Primary Navigation: 3 Core Sections -->
+    <nav class="section-nav-wrapper" aria-label="Seções do Terminal">
+      <div class="section-nav">
+        <button class="nav-btn active" data-section="crafting">
+          <i class="fas fa-hammer"></i> 1. CRAFTING (RECEITAS POR BANCADA)
+        </button>
+        <button class="nav-btn" data-section="vendors">
+          <i class="fas fa-store"></i> 2. VENDORS (COMERCIANTES DA ZONA)
+        </button>
+        <button class="nav-btn" data-section="ward-prices">
+          <i class="fas fa-hand-holding-dollar"></i> 3. WARD BUYING PRICES (PAGO AO JOGADOR)
+        </button>
+      </div>
+    </nav>
+
+    <!-- Tactical Search Bar -->
+    <section class="zone-search-panel">
+      <div class="search-input-wrapper">
+        <i class="fas fa-search"></i>
+        <input type="text" id="terminal-search" class="terminal-search-input" placeholder="BUSCA RÁPIDA: DIGITE O NOME DO ITEM, ARTEFATO, MATERIAL OU DOCUMENTO..." autocomplete="off">
+        <button id="clear-search-btn" class="clear-search-btn" title="Limpar busca">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 1: CRAFTING
+         ======================================================================= -->
+    <section id="view-crafting" class="terminal-view active">
+      <!-- Location / Station Selector Pills -->
+      <nav id="crafting-station-pills" class="location-selector-bar" aria-label="Selecione o local de crafting">
+        <!-- Rendered by app.js -->
+      </nav>
+
+      <!-- Active Station Details Header -->
+      <div id="crafting-station-header" class="station-header-box">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <!-- Recipes Grid -->
+      <div id="crafting-recipes-container" class="recipes-grid">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 2: VENDORS
+         ======================================================================= -->
+    <section id="view-vendors" class="terminal-view">
+      <!-- Vendor Selector Cards Grid -->
+      <div id="vendor-selector-cards" class="vendor-selector-grid">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <!-- Active Vendor Inventory Table -->
+      <div id="vendor-inventory-details" class="vendor-inventory-box">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 3: WARD BUYING PRICES
+         ======================================================================= -->
+    <section id="view-ward-prices" class="terminal-view">
+      
+      <!-- Requisition Clarification Banner -->
+      <div class="ward-requisition-banner">
+        <div class="ward-banner-title">
+          <i class="fas fa-triangle-exclamation" style="color:var(--ward-amber-bright);"></i>
+          DIRETRIZ DE REQUISIÇÃO WARD // TABELA DE PAGAMENTOS
+        </div>
+        <p class="ward-banner-desc">
+          <strong>ATENÇÃO OPERADORES E STALKERS:</strong> Esta tabela indica <u>QUANTO A WARD PAGA DIRETAMENTE AO JOGADOR</u> pela entrega de inteligência, artefatos anômalos, amostras biológicas e tecnologias coletadas na Zona de Exclusão.
+        </p>
+      </div>
+
+      <!-- Dynamic Categorized Payout Tables -->
+      <div id="ward-prices-content">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       TACTICAL FOOTER
+       ========================================================================= -->
+  <footer class="terminal-footer container">
+    <div class="tactical-stamp">[ WARD CLASSIFIED DATABASE // ZONA DE EXCLUSÃO // PROTOCOLO DE ACESSO PÚBLICO ]</div>
+    <div>Terminal estático leve, hospedado via GitHub &bull; Atualizações operacionais manuais diretamente no repositório.</div>
+  </footer>
+
+  <!-- Script Único da Aplicação -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
