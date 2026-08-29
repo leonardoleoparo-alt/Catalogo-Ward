@@ -117,5 +117,88 @@
       { "name": "Colete Stalker Sunrise", "category": "Trajes Loners", "price": 35000, "noLoner": false },
       { "name": "Detector de Anomalias Bear", "category": "Kits para Reparos", "price": 12000, "noLoner": false }
     ]
+  },
+  {
+    "id": "ward-norte",
+    "name": "Vendor WARD Norte",
+    "role": "Posto Avançado de Suprimentos e Arsenal WARD",
+    "location": "Base Operacional Norte WARD",
+    "items": [
+      { "name": "Traje HAS", "category": "Trajes", "price": 45000, "noLoner": true },
+      { "name": "Armadura Pesada PSZ-20 (AZUL)", "category": "Trajes", "price": 40000, "noLoner": true },
+      { "name": "Armadura Média PSZ-20 (AZUL)", "category": "Trajes", "price": 25000, "noLoner": true },
+      { "name": "Armadura Pesada PSZ-20 (Branca)", "category": "Trajes", "price": 35000, "noLoner": true },
+      { "name": "Armadura Média PSZ-20 (Branca)", "category": "Trajes", "price": 25000, "noLoner": true },
+      { "name": "Traje Suit Freedom", "category": "Trajes", "price": 15000, "noLoner": true },
+
+      { "name": "Capacete HAS", "category": "Capacetes", "price": 10000, "noLoner": true },
+      { "name": "Capacete Sphere 20b (PSZ-20) Azul", "category": "Capacetes", "price": 15000, "noLoner": true },
+      { "name": "Capacete Sphere 20b (PSZ-20) Branco", "category": "Capacetes", "price": 15000, "noLoner": true },
+
+      { "name": "Máscara de Gás Bulat", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara PMK-20", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara de Gás Berill", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara de Gás VB", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara XM40", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara XM-40", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara Exponenta", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara de Gás KDS", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara de Gás KIP5g P2 LONER", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara de Gás PFBp1", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara de Gás KIP5g P2 FREEDOM", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara GP-10M", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara GP-10", "category": "Máscaras", "price": 5000, "noLoner": false },
+      { "name": "Máscara de Gás KIP5g PMG", "category": "Máscaras", "price": 13000, "noLoner": false },
+      { "name": "Máscara de Gás CM8", "category": "Máscaras", "price": 0, "noLoner": false },
+      { "name": "Máscara de Gás M50CBRN", "category": "Máscaras", "price": 0, "noLoner": false },
+      { "name": "Máscara de Gás PMG4", "category": "Máscaras", "price": 0, "noLoner": false },
+
+      { "name": "Mochila Cúpula Varta (75 Slots)", "category": "Mochilas", "price": 8500, "noLoner": false },
+
+      { "name": "Fuzil A-545 (KORD 6P67)", "category": "Fuzis", "price": 17000, "noLoner": false },
+      { "name": "Fuzil de Assalto CZ", "category": "Fuzis", "price": 15000, "noLoner": false },
+      { "name": "Metralhadora RPK-74M", "category": "Fuzis", "price": 18000, "noLoner": false },
+
+      { "name": "Fuzil SKS Tático", "category": "Rifles", "price": 7500, "noLoner": false },
+
+      { "name": "Espingarda Saiga Maximus", "category": "Espingardas", "price": 30000, "noLoner": false },
+      { "name": "Espingarda Baikal MP-153", "category": "Espingardas", "price": 12000, "noLoner": false },
+      { "name": "Espingarda MP-153 Curto", "category": "Espingardas", "price": 12000, "noLoner": false },
+
+      { "name": "Submetralhadora PP-2000", "category": "Submetralhadoras", "price": 13000, "noLoner": false },
+      { "name": "Submetralhadora PP-19 Bizon", "category": "Submetralhadoras", "price": 9000, "noLoner": false },
+
+      { "name": "Pistola Taurus Raging Bull", "category": "Pistolas", "price": 2250, "noLoner": false },
+      { "name": "Pistola SIP-M M200", "category": "Pistolas", "price": 1350, "noLoner": false },
+      { "name": "Pistola GSh-18", "category": "Pistolas", "price": 1200, "noLoner": false },
+      { "name": "Pistola Fort-17", "category": "Pistolas", "price": 1050, "noLoner": false },
+      { "name": "Pistola Automática APS Stechkin", "category": "Pistolas", "price": 825, "noLoner": false },
+      { "name": "Pistola PM Makarov", "category": "Pistolas", "price": 750, "noLoner": false },
+      { "name": "Pistola Sinalizadora", "category": "Pistolas", "price": 300, "noLoner": false },
+
+      { "name": "Hemodiálise Anti-Radiação", "category": "Medicinas", "price": 7500, "noLoner": false },
+      { "name": "Comprimidos Experimentais", "category": "Medicinas", "price": 7500, "noLoner": false },
+      { "name": "Rad-Protetor Roxo", "category": "Medicinas", "price": 6000, "noLoner": false },
+      { "name": "Kit Médico AI-2 (Militar)", "category": "Medicinas", "price": 6000, "noLoner": false },
+      { "name": "Kit Médico AI-2 (Civil)", "category": "Medicinas", "price": 2000, "noLoner": false },
+      { "name": "Potássio Anti-Radiação", "category": "Medicinas", "price": 4000, "noLoner": false },
+      { "name": "Mexamina Anti-Radiação", "category": "Medicinas", "price": 5000, "noLoner": false },
+      { "name": "Diazepam", "category": "Medicinas", "price": 1700, "noLoner": false },
+      { "name": "Bolsa de Solução Salina IV", "category": "Medicinas", "price": 1600, "noLoner": false },
+      { "name": "Rape Koru", "category": "Medicinas", "price": 1500, "noLoner": false },
+      { "name": "Ibuprofeno", "category": "Medicinas", "price": 1400, "noLoner": false },
+      { "name": "Ematogel", "category": "Medicinas", "price": 1200, "noLoner": false },
+      { "name": "Medi-Kit Padrão", "category": "Medicinas", "price": 1000, "noLoner": false },
+      { "name": "Bandagem Simples", "category": "Medicinas", "price": 50, "noLoner": false },
+
+      { "name": "Kit de Reparos Tipo D", "category": "Kits para Reparos", "price": 25000, "noLoner": false },
+      { "name": "Kit de Reparos Tipo C", "category": "Kits para Reparos", "price": 1300, "noLoner": false },
+      { "name": "Kit de Reparos Tipo B", "category": "Kits para Reparos", "price": 7500, "noLoner": false },
+      { "name": "Kit de Reparos Tipo A", "category": "Kits para Reparos", "price": 3500, "noLoner": false },
+      { "name": "Kit para Limpeza de Supressores", "category": "Kits para Reparos", "price": 25000, "noLoner": false },
+      { "name": "Kit de Reparo para Miras", "category": "Kits para Reparos", "price": 7000, "noLoner": false },
+      { "name": "Spray para Limpeza de Carregadores", "category": "Kits para Reparos", "price": 5000, "noLoner": false },
+      { "name": "Kit de Pedras de Amolar", "category": "Kits para Reparos", "price": 150, "noLoner": false }
+    ]
   }
 ]

@@ -1,7 +1,7 @@
 [
   {
     "id": "bancada-crafts-base-sul",
-    "name": "Bancada de Crafts",
+    "name": "Bancada de Crafts (Base Sul)",
     "location": "Bancada de Trabalho na Base Sul",
     "recipes": [
       {
@@ -251,5 +251,141 @@
         ]
       }
     ]
+  },
+  {
+    "id": "bancada-crafts-base-norte",
+    "name": "Bancada de Crafts (Base Norte)",
+    "location": "Bancada de Trabalho na Base Norte",
+    "recipes": [
+      {
+        "id": "has-varta-norte",
+        "name": "HAS VARTA",
+        "outputQuantity": 1,
+        "category": "Blindagens & Trajes WARD",
+        "materials": [
+          { "name": "Kevlar", "quantity": 3 },
+          { "name": "Pedaço de Acrílico", "quantity": 3 },
+          { "name": "Peças Metálicas", "quantity": 3 },
+          { "name": "Tecido de Fibra de Aramida", "quantity": 1 },
+          { "name": "Projeto", "quantity": 1 },
+          { "name": "Sistema de Navegação Integrada T-90", "quantity": 1 }
+        ]
+      },
+      {
+        "id": "ai-2-militar-norte",
+        "name": "AI-2 MILITAR",
+        "outputQuantity": 1,
+        "category": "Médico & Suprimentos",
+        "materials": [
+          { "name": "Kit Médico AI-2 (Civil)", "quantity": 1 },
+          { "name": "Pilha de Remédios Preservados", "quantity": 1 }
+        ]
+      },
+      {
+        "id": "ak-15-norte",
+        "name": "Fuzil AK-15",
+        "outputQuantity": 1,
+        "category": "Fuzis de Assalto",
+        "materials": [
+          { "name": "Desenho Técnico para 5.45x39", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 2 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 },
+          { "name": "Projétil OFZ 30x165mm", "quantity": 1 },
+          { "name": "Capacitores", "quantity": 3 }
+        ]
+      },
+      {
+        "id": "g36-a1-norte",
+        "name": "Fuzil G36-A1",
+        "outputQuantity": 1,
+        "category": "Fuzis de Assalto",
+        "materials": [
+          { "name": "Desenho Técnico para 5.45x39", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 2 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 },
+          { "name": "Projétil OFZ 30x165mm", "quantity": 1 },
+          { "name": "Capacitores", "quantity": 3 }
+        ]
+      },
+      {
+        "id": "cz-norte",
+        "name": "Fuzil de Assalto CZ",
+        "outputQuantity": 1,
+        "category": "Fuzis de Assalto",
+        "materials": [
+          { "name": "Desenho Técnico para 5.45x39", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 2 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 },
+          { "name": "Projétil OFZ 30x165mm", "quantity": 1 },
+          { "name": "Capacitores", "quantity": 3 }
+        ]
+      },
+      {
+        "id": "g36-norte",
+        "name": "Fuzil G36",
+        "outputQuantity": 1,
+        "category": "Fuzis de Assalto",
+        "materials": [
+          { "name": "Desenho Técnico para 5.45x39", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 2 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 },
+          { "name": "Projétil OFZ 30x165mm", "quantity": 1 },
+          { "name": "Capacitores", "quantity": 3 }
+        ]
+      },
+      {
+        "id": "rpk-74m-norte",
+        "name": "Metralhadora RPK-74M",
+        "outputQuantity": 1,
+        "category": "Fuzis & Metralhadoras",
+        "materials": [
+          { "name": "Desenho Técnico para 5.45x39", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 1 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 }
+        ]
+      },
+      {
+        "id": "sks-tatica-norte",
+        "name": "Fuzil SKS Tático",
+        "outputQuantity": 1,
+        "category": "Rifles",
+        "materials": [
+          { "name": "Desenho Técnico para 7.62x54", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 1 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 }
+        ]
+      },
+      {
+        "id": "a-545-norte",
+        "name": "Fuzil A-545 (KORD 6P67)",
+        "outputQuantity": 1,
+        "category": "Fuzis de Assalto",
+        "materials": [
+          { "name": "Desenho Técnico para 5.45x39", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 1 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 }
+        ]
+      },
+      {
+        "id": "aek-971-norte",
+        "name": "Fuzil AEK-971",
+        "outputQuantity": 1,
+        "category": "Fuzis de Assalto",
+        "materials": [
+          { "name": "Desenho Técnico para 5.45x39", "quantity": 1 },
+          { "name": "Peças Sobressalentes para Armas", "quantity": 1 },
+          { "name": "Peças de Armas", "quantity": 2 },
+          { "name": "Lata de Pólvora Kite", "quantity": 2 }
+        ]
+      }
+    ]
   }
 ]
+
