@@ -1,145 +1,54 @@
 [
   {
-    "category": "Documentos & Inteligência (Intel)",
-    "description": "Dados sigilosos, pendrives criptografados e plantas de instalações secretas da Zona.",
+    "category": "Partes de Mutantes & Troféus da Zona",
+    "description": "Tabela oficial de recompensa por espécimes e partes biológicas entregues à WARD.",
     "items": [
-      {
-        "name": "Documentos Militares Classificados (X-Lab)",
-        "wardPays": 25000,
-        "unit": "₽",
-        "priority": "MÁXIMA",
-        "notes": "Relatórios de pesquisa dos laboratórios subterrâneos soviéticos."
-      },
-      {
-        "name": "Pendrive Criptografado de Operador",
-        "wardPays": 12000,
-        "unit": "₽",
-        "priority": "ALTA",
-        "notes": "Contém logs de patrulha e frequências de rádio de facções hostis."
-      },
-      {
-        "name": "PDA de Líder de Esquadrão",
-        "wardPays": 8500,
-        "unit": "₽",
-        "priority": "ALTA",
-        "notes": "Coordenadas de rotas de anomalias e esconderijos na Zona Central."
-      },
-      {
-        "name": "Mapa Topográfico Anotado",
-        "wardPays": 4000,
-        "unit": "₽",
-        "priority": "MÉDIA",
-        "notes": "Rotas de infiltração seguras através de campos de radiação."
-      }
+      { "name": "Cérebro de Controller", "wardPays": 35000, "priority": "MÁXIMA" },
+      { "name": "Mão de Borer / Burrer", "wardPays": 22000, "priority": "ALTA" },
+      { "name": "Tentáculos de Bloodsucker", "wardPays": 15000, "priority": "ALTA" },
+      { "name": "Olho de Pseudogigante", "wardPays": 30000, "priority": "MÁXIMA" },
+      { "name": "Pele Reforçada de Pseudogigante", "wardPays": 25000, "priority": "ALTA" },
+      { "name": "Pata de Snork", "wardPays": 8000, "priority": "MÉDIA" },
+      { "name": "Chifre / Presa de Chimera", "wardPays": 28000, "priority": "ALTA" },
+      { "name": "Mandíbula de Poltergeist", "wardPays": 18000, "priority": "ALTA" },
+      { "name": "Presa de Javali Mutante (Boar)", "wardPays": 4000, "priority": "BAIXA" },
+      { "name": "Olho de Flesh", "wardPays": 3200, "priority": "BAIXA" },
+      { "name": "Cauda de Cão Cego (Blind Dog)", "wardPays": 1500, "priority": "BAIXA" },
+      { "name": "Cauda de Pseudocão", "wardPays": 3500, "priority": "BAIXA" }
+    ]
+  },
+  {
+    "category": "Documentos, Intel & Dados Criptografados",
+    "description": "Recompensas por relatórios militares, plantas de laboratórios e arquivos recuperados.",
+    "items": [
+      { "name": "Documentos Militares dos Laboratórios X", "wardPays": 30000, "priority": "MÁXIMA" },
+      { "name": "Pendrive Criptografado de Operações Especiais", "wardPays": 15000, "priority": "ALTA" },
+      { "name": "PDA de Comandante Inimigo / Hostil", "wardPays": 10000, "priority": "ALTA" },
+      { "name": "Mapa Topográfico Militar Anotado", "wardPays": 5000, "priority": "MÉDIA" },
+      { "name": "Relatório de Patrulha Sigiloso", "wardPays": 4000, "priority": "MÉDIA" }
     ]
   },
   {
     "category": "Artefatos Anômalos",
-    "description": "Estruturas físico-químicas geradas por anomalias de alto valor científico para a WARD.",
+    "description": "Cotação de compra de artefatos recolhidos nos campos anômalos da Zona.",
     "items": [
-      {
-        "name": "Coração do Oásis (Heart of Oasis)",
-        "wardPays": 80000,
-        "unit": "₽",
-        "priority": "MÁXIMA",
-        "notes": "Artefato mítico com propriedades regenerativas quânticas."
-      },
-      {
-        "name": "Artefato Moonlight",
-        "wardPays": 28000,
-        "unit": "₽",
-        "priority": "ALTA",
-        "notes": "Gera campo eletrostático que restaura stamina corporal."
-      },
-      {
-        "name": "Artefato Flash",
-        "wardPays": 18000,
-        "unit": "₽",
-        "priority": "ALTA",
-        "notes": "Coletado em campos anômalos elétricos (Electro)."
-      },
-      {
-        "name": "Artefato Meat Chunk (Pedaço de Carne)",
-        "wardPays": 9500,
-        "unit": "₽",
-        "priority": "MÉDIA",
-        "notes": "Artefato orgânico comum com leve regeneração celular."
-      },
-      {
-        "name": "Artefato Jellyfish (Água-Viva)",
-        "wardPays": 7000,
-        "unit": "₽",
-        "priority": "MÉDIA",
-        "notes": "Propriedades de absorção de radiação de baixa intensidade."
-      }
+      { "name": "Coração do Oásis (Heart of Oasis)", "wardPays": 80000, "priority": "MÁXIMA" },
+      { "name": "Artefato Compass", "wardPays": 60000, "priority": "MÁXIMA" },
+      { "name": "Artefato Moonlight", "wardPays": 28000, "priority": "ALTA" },
+      { "name": "Artefato Flash", "wardPays": 18000, "priority": "ALTA" },
+      { "name": "Artefato Meat Chunk (Pedaço de Carne)", "wardPays": 9500, "priority": "MÉDIA" },
+      { "name": "Artefato Jellyfish (Água-Viva)", "wardPays": 7000, "priority": "MÉDIA" },
+      { "name": "Artefato Droplet (Gotícula)", "wardPays": 5000, "priority": "BAIXA" }
     ]
   },
   {
-    "category": "Equipamentos & Tecnologia da Zona",
-    "description": "Dispositivos eletrônicos, detectores militares e blindagens capturadas.",
+    "category": "Tecnologia & Equipamentos de Campo",
+    "description": "Dispositivos de navegação, módulos de comunicação e componentes militares.",
     "items": [
-      {
-        "name": "Detector de Anomalias Svarog",
-        "wardPays": 45000,
-        "unit": "₽",
-        "priority": "ALTA",
-        "notes": "Protótipo militar com tela de visualização espacial de campos anômalos."
-      },
-      {
-        "name": "Módulo de Bateria Militar de Alta Densidade",
-        "wardPays": 15000,
-        "unit": "₽",
-        "priority": "MÉDIA",
-        "notes": "Fonte de energia reutilizável em exoesqueletos de combate."
-      },
-      {
-        "name": "Visor Noturno de 3ª Geração (NVG)",
-        "wardPays": 12500,
-        "unit": "₽",
-        "priority": "MÉDIA",
-        "notes": "Tecnologia óptica de infravermelho e fósforo verde."
-      },
-      {
-        "name": "Rádio Tático Militar Codificado",
-        "wardPays": 6000,
-        "unit": "₽",
-        "priority": "BAIXA",
-        "notes": "Equipamento padrão de comunicação militar da Zona."
-      }
-    ]
-  },
-  {
-    "category": "Amostras Biológicas de Mutantes",
-    "description": "Tecidos e órgãos mutantes requeridos pela divisão de pesquisa biológica da WARD.",
-    "items": [
-      {
-        "name": "Cérebro Intacto de Controller",
-        "wardPays": 35000,
-        "unit": "₽",
-        "priority": "MÁXIMA",
-        "notes": "Amostra vital para o desenvolvimento de defesas anti-emissão Psi."
-      },
-      {
-        "name": "Tentáculos de Bloodsucker",
-        "wardPays": 14000,
-        "unit": "₽",
-        "priority": "ALTA",
-        "notes": "Estruturas com bio-camuflagem e anticoagulantes potentes."
-      },
-      {
-        "name": "Mão de Borer / Burrer",
-        "wardPays": 18000,
-        "unit": "₽",
-        "priority": "ALTA",
-        "notes": "Amostras de tecido telecinético sob estudo da WARD."
-      },
-      {
-        "name": "Presa de Javali Mutante (Boar)",
-        "wardPays": 3500,
-        "unit": "₽",
-        "priority": "BAIXA",
-        "notes": "Queratina densa reforçada por deposição mineral anômala."
-      }
+      { "name": "Detector de Anomalias Svarog", "wardPays": 45000, "priority": "ALTA" },
+      { "name": "Módulo de Bateria Militar de Alta Densidade", "wardPays": 15000, "priority": "MÉDIA" },
+      { "name": "Visor Noturno Militar (NVG Nível 3)", "wardPays": 14000, "priority": "MÉDIA" },
+      { "name": "Rádio Codificado Militar de Longo Alcance", "wardPays": 7000, "priority": "BAIXA" }
     ]
   }
 ]

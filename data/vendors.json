@@ -1,61 +1,64 @@
 [
   {
+    "id": "ward-armory",
+    "name": "Intendência & Arsenal WARD",
+    "role": "Oficial de Logística e Armamento WARD",
+    "location": "Base Operacional Central WARD",
+    "items": [
+      { "name": "Fuzil de Assalto WARD Spec-Ops (5.56mm)", "category": "Armas", "price": 85000 },
+      { "name": "Fuzil AK-74M Militar (5.45mm)", "category": "Armas", "price": 42000 },
+      { "name": "Pistola Fort-12 Militar (9x18mm)", "category": "Armas", "price": 8500 },
+      { "name": "Espingarda Tática Mossberg 590", "category": "Armas", "price": 26000 },
+      { "name": "Colete Balístico Pesado WARD Mk-4", "category": "Coletes", "price": 65000 },
+      { "name": "Colete de Patrulha Tático WARD", "category": "Coletes", "price": 38000 },
+      { "name": "Capacete Balístico com Visor NVG", "category": "Capacetes", "price": 45000 },
+      { "name": "Capacete Tático de Kevlar Sfera-08", "category": "Capacetes", "price": 28000 },
+      { "name": "Máscara de Gás Militar M-40", "category": "Equipamento Básico", "price": 12000 },
+      { "name": "Mochila Tática de Campanha (50kg)", "category": "Equipamento Básico", "price": 9500 },
+      { "name": "Lanterna Tática de Arma", "category": "Equipamento Básico", "price": 3500 },
+      { "name": "Medkit Militar WARD", "category": "Suprimentos Básicos", "price": 4500 },
+      { "name": "Bandagem Estéril (Pacote 3un)", "category": "Suprimentos Básicos", "price": 1200 },
+      { "name": "Caixa de Munição 5.56x45mm AP (60un)", "category": "Munição", "price": 6000 },
+      { "name": "Caixa de Munição 5.45x39mm AP (60un)", "category": "Munição", "price": 4800 },
+      { "name": "Caixa de Munição 9x18mm (50un)", "category": "Munição", "price": 1800 }
+    ]
+  },
+  {
     "id": "sidorovich",
     "name": "Sidorovich",
     "role": "Comerciante do Cordão",
     "location": "Bunker Subterrâneo - Cordão",
-    "notes": "Comerciante inicial da Zona. Vende suprimentos básicos de sobrevivência a preços salgados.",
     "items": [
-      { "name": "Bandage", "category": "Médico", "price": 450, "unit": "₽" },
-      { "name": "Antiseptic", "category": "Médico", "price": 300, "unit": "₽" },
-      { "name": "Ração Militar (MRE)", "category": "Alimento", "price": 850, "unit": "₽" },
-      { "name": "Garrafa de Vodka Cossacks", "category": "Consumível", "price": 500, "unit": "₽" },
-      { "name": "Munição 9x18mm (50un)", "category": "Munição", "price": 1200, "unit": "₽" },
-      { "name": "Pistola Makarov PM", "category": "Armas", "price": 4500, "unit": "₽" },
-      { "name": "Lanterna de Cabeça", "category": "Equipamento", "price": 1800, "unit": "₽" }
+      { "name": "Pistola Makarov PM", "category": "Armas", "price": 4500 },
+      { "name": "Jaqueta de Couro Básica", "category": "Vestimenta", "price": 6000 },
+      { "name": "Bandagem Simples", "category": "Suprimentos Básicos", "price": 450 },
+      { "name": "Ração Militar (MRE)", "category": "Suprimentos Básicos", "price": 850 },
+      { "name": "Munição 9x18mm Pst (50un)", "category": "Munição", "price": 1200 }
     ]
   },
   {
     "id": "barkeeper",
     "name": "Barkeeper (Barman)",
     "role": "Negociante do Bar 100 Rads",
-    "location": "Rostok - Território Neutro / Duty",
-    "notes": "Ponto de encontro dos stalkers veteranos. Variedade em armamento de médio porte e itens táticos.",
+    "location": "Rostok - Território Neutro",
     "items": [
-      { "name": "Medicine Concentrado", "category": "Médico", "price": 2200, "unit": "₽" },
-      { "name": "Munição 5.45x39mm FMJ (60un)", "category": "Munição", "price": 3400, "unit": "₽" },
-      { "name": "Fuzil AK-74M", "category": "Armas", "price": 28000, "unit": "₽" },
-      { "name": "Colete Stalker Sunrise", "category": "Blindagem", "price": 35000, "unit": "₽" },
-      { "name": "Detector de Anomalias Bear", "category": "Tecnologia", "price": 12000, "unit": "₽" },
-      { "name": "Mochila Tática Militar (45kg)", "category": "Equipamento", "price": 8500, "unit": "₽" }
+      { "name": "Fuzil AK-74M", "category": "Armas", "price": 28000 },
+      { "name": "Colete Stalker Sunrise", "category": "Coletes", "price": 35000 },
+      { "name": "Capacete de Aço Soviético", "category": "Capacetes", "price": 11000 },
+      { "name": "Munição 5.45x39mm FMJ (60un)", "category": "Munição", "price": 3400 },
+      { "name": "Detector de Anomalias Bear", "category": "Equipamento", "price": 12000 }
     ]
   },
   {
     "id": "hermann",
     "name": "Prof. Hermann",
-    "role": "Chefe da Equipe Científica",
-    "location": "Bunker de Pesquisa - Yanov / Júpiter",
-    "notes": "Financiado pelo Instituto. Especializado em equipamentos científicos, medicina de ponta e contadores Geiger.",
+    "role": "Bunker Científico",
+    "location": "Yanov / Júpiter",
     "items": [
-      { "name": "Estimulante Anti-Radiação (Rad-X)", "category": "Médico", "price": 3800, "unit": "₽" },
-      { "name": "Bloqueador Psiônico W-2", "category": "Médico", "price": 5500, "unit": "₽" },
-      { "name": "Traje Científico SSP-99M Ecologist", "category": "Trajes", "price": 75000, "unit": "₽" },
-      { "name": "Detector de Artefatos Veles", "category": "Tecnologia", "price": 32000, "unit": "₽" },
-      { "name": "Bateria de Polímero Científica", "category": "Componentes", "price": 4200, "unit": "₽" }
-    ]
-  },
-  {
-    "id": "ward-supply",
-    "name": "Intendência WARD (Setor de Suprimentos)",
-    "role": "Oficial de Logística WARD",
-    "location": "QG Central WARD - Zona de Exclusão",
-    "notes": "Itens de padrão militar e alta tecnologia restritos a operadores autorizados e prestadores de serviço.",
-    "items": [
-      { "name": "Advanced Medkit", "category": "Médico", "price": 15000, "unit": "₽" },
-      { "name": "Munição 5.56x45mm NATO AP (60un)", "category": "Munição", "price": 6000, "unit": "₽" },
-      { "name": "Colete Balístico Pesado WARD Mk-4", "category": "Blindagem", "price": 65000, "unit": "₽" },
-      { "name": "Mira Holográfica Militar", "category": "Acessórios", "price": 18500, "unit": "₽" },
-      { "name": "Fuzil de Assalto WARD Spec-Ops", "category": "Armas", "price": 85000, "unit": "₽" }
+      { "name": "Traje Científico SSP-99M", "category": "Trajes", "price": 75000 },
+      { "name": "Estimulante Anti-Radiação (Rad-X)", "category": "Suprimentos", "price": 3800 },
+      { "name": "Bloqueador Psiônico W-2", "category": "Suprimentos", "price": 5500 },
+      { "name": "Detector de Artefatos Veles", "category": "Equipamento", "price": 32000 }
     ]
   }
 ]

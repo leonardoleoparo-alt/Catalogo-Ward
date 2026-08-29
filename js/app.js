@@ -1,6 +1,6 @@
 /**
- * WARD // FIELD DATABASE - TERMINAL CONTROLLER
- * Lightweight, zero-dependency controller for Crafting, Vendors, and WARD Buying Prices.
+ * WARD // FIELD DATABASE - TERMINAL CONTROLLER (ROLEPLAY EDITION)
+ * Direct, serious, and immersed in-universe database for S.T.A.L.K.E.R. / WARD operations.
  */
 
 class WardTerminalApp {
@@ -43,7 +43,7 @@ class WardTerminalApp {
         this.selectedVendorId = this.vendorsData[0].id;
       }
     } catch (err) {
-      console.error('Falha ao carregar dados do terminal WARD:', err);
+      console.error('Falha na conexão do terminal de campo WARD:', err);
     }
   }
 
@@ -97,12 +97,10 @@ class WardTerminalApp {
       this.activeSection = 'crafting';
     }
 
-    // Update active class on nav
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-section') === this.activeSection);
     });
 
-    // Update active view
     document.querySelectorAll('.terminal-view').forEach(view => {
       view.classList.toggle('active', view.id === `view-${this.activeSection}`);
     });
@@ -125,7 +123,7 @@ class WardTerminalApp {
   }
 
   /* ==========================================================================
-     1. CRAFTING VIEW
+     1. CRAFTING (RECEITAS POR BANCADA)
      ========================================================================== */
   renderCrafting() {
     const stationPillsContainer = document.getElementById('crafting-station-pills');
@@ -133,7 +131,6 @@ class WardTerminalApp {
     const recipesContainer = document.getElementById('crafting-recipes-container');
     if (!stationPillsContainer || !recipesContainer) return;
 
-    // Render Station Selection Pills
     stationPillsContainer.innerHTML = this.craftingData.map(station => {
       const active = station.id === this.selectedStationId ? 'active' : '';
       return `
@@ -156,11 +153,10 @@ class WardTerminalApp {
     if (stationHeaderContainer) {
       stationHeaderContainer.innerHTML = `
         <h3 class="station-title"><i class="fas fa-industry"></i> ${currentStation.name}</h3>
-        <p class="station-meta"><i class="fas fa-location-dot" style="color:var(--ward-amber-bright);"></i> <strong>Localização:</strong> ${currentStation.location} &bull; ${currentStation.description}</p>
+        <p class="station-meta"><i class="fas fa-location-dot" style="color:var(--ward-amber-bright);"></i> <strong>Localização Operacional:</strong> ${currentStation.location}</p>
       `;
     }
 
-    // Filter recipes by search query
     const q = this.normalize(this.searchQuery);
     const filteredRecipes = (currentStation.recipes || []).filter(recipe => {
       if (!q) return true;
@@ -173,7 +169,7 @@ class WardTerminalApp {
     if (filteredRecipes.length === 0) {
       recipesContainer.innerHTML = `
         <div style="grid-column:1/-1; text-align:center; padding:3rem; color:var(--text-dim); font-family:var(--font-mono);">
-          [ NENHUMA RECEITA ENCONTRADA PARA ESTA BUSCA ]
+          [ NENHUMA RECEITA LOCALIZADA ]
         </div>
       `;
       return;
@@ -181,44 +177,35 @@ class WardTerminalApp {
 
     recipesContainer.innerHTML = filteredRecipes.map(recipe => `
       <div class="recipe-card">
-        <div>
-          <div class="recipe-card-header">
-            <div>
-              <div class="recipe-item-name">${recipe.outputQuantity > 1 ? `${recipe.outputQuantity}x ` : ''}${recipe.name}</div>
-              <span class="recipe-category-tag">${recipe.category || 'Item'}</span>
-            </div>
-            <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-dim);"><i class="fas fa-cube"></i></span>
+        <div class="recipe-card-header">
+          <div>
+            <div class="recipe-item-name">${recipe.outputQuantity > 1 ? `${recipe.outputQuantity}x ` : ''}${recipe.name}</div>
+            <span class="recipe-category-tag">${recipe.category || 'Item'}</span>
           </div>
-
-          <div class="materials-block-title">Materiais Necessários:</div>
-          <ul class="materials-checklist">
-            ${(recipe.materials || []).map(mat => `
-              <li class="mat-item">
-                <span>${mat.name}</span>
-                <span class="mat-qty-badge">${mat.quantity}x</span>
-              </li>
-            `).join('')}
-          </ul>
+          <span style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-dim);"><i class="fas fa-cube"></i></span>
         </div>
 
-        ${recipe.notes ? `
-          <div class="recipe-notes">
-            <strong style="color:var(--ward-green-light);">Nota:</strong> ${recipe.notes}
-          </div>
-        ` : ''}
+        <div class="materials-block-title">Materiais Necessários:</div>
+        <ul class="materials-checklist">
+          ${(recipe.materials || []).map(mat => `
+            <li class="mat-item">
+              <span>${mat.name}</span>
+              <span class="mat-qty-badge">${mat.quantity}x</span>
+            </li>
+          `).join('')}
+        </ul>
       </div>
     `).join('');
   }
 
   /* ==========================================================================
-     2. VENDORS VIEW
+     2. VENDORS (COMERCIANTES DA ZONA)
      ========================================================================== */
   renderVendors() {
     const selectorContainer = document.getElementById('vendor-selector-cards');
     const inventoryContainer = document.getElementById('vendor-inventory-details');
     if (!selectorContainer || !inventoryContainer) return;
 
-    // Render Vendor Selection Cards
     selectorContainer.innerHTML = this.vendorsData.map(vendor => {
       const active = vendor.id === this.selectedVendorId ? 'active' : '';
       return `
@@ -249,29 +236,28 @@ class WardTerminalApp {
       <div class="vendor-inventory-header">
         <h3 class="vendor-title"><i class="fas fa-store"></i> ${currentVendor.name} &bull; ${currentVendor.role}</h3>
         <div class="vendor-meta-location"><i class="fas fa-location-crosshairs"></i> ${currentVendor.location}</div>
-        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.4rem;">${currentVendor.notes}</p>
       </div>
 
       <table class="technical-table">
         <thead>
           <tr>
-            <th>Item Disponível</th>
+            <th>Item / Equipamento</th>
             <th>Categoria</th>
-            <th>Preço de Compra (₽)</th>
+            <th style="text-align:right;">Preço de Venda</th>
           </tr>
         </thead>
         <tbody>
           ${filteredItems.length === 0 ? `
             <tr>
               <td colspan="3" style="text-align:center; padding:2rem; color:var(--text-dim); font-family:var(--font-mono);">
-                [ NENHUM ITEM ENCONTRADO NESTE VENDEDOR ]
+                [ NENHUM ITEM DISPONÍVEL ]
               </td>
             </tr>
           ` : filteredItems.map(it => `
             <tr>
-              <td style="font-weight:600; color:#fff;">${it.name}</td>
+              <td style="font-weight:700; color:#fff;">${it.name}</td>
               <td><span class="recipe-category-tag">${it.category}</span></td>
-              <td class="price-roubles">${this.formatRoubles(it.price)}</td>
+              <td class="price-roubles" style="text-align:right;">${this.formatRoubles(it.price)}</td>
             </tr>
           `).join('')}
         </tbody>
@@ -280,21 +266,20 @@ class WardTerminalApp {
   }
 
   /* ==========================================================================
-     3. WARD BUYING PRICES VIEW
+     3. WARD BUYING PRICES (REQUISIÇÕES & PARTES DE MUTANTES)
      ========================================================================== */
   renderWardPrices() {
     const container = document.getElementById('ward-prices-content');
     if (!container) return;
 
     const q = this.normalize(this.searchQuery);
-
     let html = '';
     let totalItemsMatched = 0;
 
     this.wardPricesData.forEach(catGroup => {
       const filtered = (catGroup.items || []).filter(item => {
         if (!q) return true;
-        return this.normalize(item.name).includes(q) || this.normalize(catGroup.category).includes(q) || this.normalize(item.notes).includes(q);
+        return this.normalize(item.name).includes(q) || this.normalize(catGroup.category).includes(q);
       });
 
       if (filtered.length > 0) {
@@ -307,10 +292,9 @@ class WardTerminalApp {
             <table class="technical-table" style="background:var(--zone-bg-panel); border:1px solid var(--border-technical);">
               <thead>
                 <tr>
-                  <th>Item / Artefato / Dado</th>
+                  <th>Item / Espécime / Documento</th>
                   <th>Prioridade WARD</th>
-                  <th>A WARD Paga (₽)</th>
-                  <th>Notas Operacionais</th>
+                  <th style="text-align:right;">A WARD Paga</th>
                 </tr>
               </thead>
               <tbody>
@@ -318,8 +302,7 @@ class WardTerminalApp {
                   <tr>
                     <td style="font-weight:700; color:#fff;">${item.name}</td>
                     <td><span class="priority-badge priority-${item.priority}">${item.priority}</span></td>
-                    <td class="price-roubles" style="font-size:1.05rem;">${this.formatRoubles(item.wardPays)}</td>
-                    <td style="font-size:0.8rem; color:var(--text-muted);">${item.notes || '—'}</td>
+                    <td class="price-roubles" style="font-size:1.05rem; text-align:right;">${this.formatRoubles(item.wardPays)}</td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -332,7 +315,7 @@ class WardTerminalApp {
     if (totalItemsMatched === 0) {
       html = `
         <div style="text-align:center; padding:3rem; color:var(--text-dim); font-family:var(--font-mono);">
-          [ NENHUM ITEM DA TABELA DE REQUISIÇÃO WARD CORRESPONDE À BUSCA ]
+          [ NENHUM ITEM DA TABELA DE REQUISIÇÃO CORRESPONDE À PESQUISA ]
         </div>
       `;
     }
