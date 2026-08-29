@@ -1036,6 +1036,64 @@ body::before {
 }
 
 /* ==========================================================================
+   CATEGORY FILTER BAR — Vendor Item Filtering
+   ========================================================================== */
+.category-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--ward-darkest);
+  border-bottom: 1px solid var(--ward-border);
+}
+
+.cat-filter-btn {
+  background: var(--ward-panel);
+  border: 1px solid var(--ward-border);
+  color: var(--text-muted);
+  padding: 0.3rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  text-transform: uppercase;
+}
+
+.cat-filter-btn:hover {
+  background: var(--ward-panel-hover);
+  border-color: var(--ward-border-bright);
+  color: #ffffff;
+}
+
+.cat-filter-btn.active {
+  background: rgba(255, 85, 0, 0.15);
+  border-color: var(--ward-orange);
+  color: var(--ward-orange-bright);
+}
+
+/* Vendor summary row */
+.vendor-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1.25rem;
+  background: var(--ward-inset);
+  border-bottom: 1px solid var(--ward-border);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* Tier guidelines compact text */
+.tier-guidelines-text {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
    TACTICAL RESPONSIVE ADAPTATIONS
    ========================================================================== */
 @media (max-width: 992px) {
@@ -1063,4 +1121,11 @@ body::before {
   .map-grid-matrix {
     grid-template-columns: 1fr;
   }
+  .loner-tier-buttons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .category-filter-bar {
+    gap: 0.3rem;
+  }
 }
+

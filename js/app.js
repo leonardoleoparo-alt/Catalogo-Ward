@@ -3,6 +3,81 @@
  * Operational Terminal Controller with Loner Reputation & Tier Multipliers
  */
 
+/* ============================================================================
+   TIER DEFINITIONS — controla quais categorias e limites de preço cada tier libera
+   ============================================================================ */
+const TIER_CONFIG = {
+  base: {
+    label: 'OFICIAL WARD',
+    multiplier: 1,
+    description: 'Preço Base (1x) — Acesso completo ao estoque WARD',
+    // Sem restrições de categoria ou preço para membros WARD
+    allowedRules: null
+  },
+  tier1: {
+    label: 'TIER 1 (50~99 REP)',
+    multiplier: 3,
+    description: 'Preço: 3x (300%)',
+    allowedRules: [
+      { categories: ['Pistolas', 'Facas', 'Medicinas'], maxPrice: null },
+      { categories: ['Filtros'], maxPrice: null, generation: 1 }
+    ],
+    allowedCategories: ['Pistolas', 'Facas', 'Medicinas']
+  },
+  tier2: {
+    label: 'TIER 2 (100~299 REP)',
+    multiplier: 2,
+    description: 'Preço: 2x (200%)',
+    allowedCategories: ['Pistolas', 'Facas', 'Medicinas', 'Submetralhadoras', 'Máscaras', 'Mochilas'],
+    allowedWithLimit: [
+      { categories: ['Espingardas'], maxPrice: 5000 },
+      { categories: ['Capacetes'], maxPrice: 4000 },
+      { categories: ['Trajes Loners'], maxPrice: 4000 }
+    ]
+  },
+  tier3: {
+    label: 'TIER 3 (300~499 REP)',
+    multiplier: 1.75,
+    description: 'Preço: +75% (1.75x)',
+    allowedCategories: ['Pistolas', 'Facas', 'Medicinas', 'Submetralhadoras', 'Máscaras', 'Mochilas', 'Rifles', 'Granadas'],
+    allowedWithLimit: [
+      { categories: ['Espingardas'], maxPrice: 5000 },
+      { categories: ['Fuzis'], maxPrice: 13000 },
+      { categories: ['Capacetes', 'Trajes Loners'], maxPrice: 5000 },
+      // Kits para reparos exceto Tipo D (25000)
+      { categories: ['Kits para Reparos'], maxPrice: 24999 }
+    ]
+  },
+  tier4: {
+    label: 'TIER 4 (500~999 REP)',
+    multiplier: 1.5,
+    description: 'Preço: +50% (1.5x)',
+    allowedCategories: ['Pistolas', 'Facas', 'Medicinas', 'Submetralhadoras', 'Máscaras', 'Mochilas', 'Rifles', 'Kits para Reparos', 'Capacetes', 'Trajes Loners', 'Granadas'],
+    allowedWithLimit: [
+      { categories: ['Espingardas'], maxPrice: 20000 },
+      { categories: ['Fuzis'], maxPrice: 15000 }
+    ]
+  },
+  tier5: {
+    label: 'TIER 5 (1000+ REP)',
+    multiplier: 1.25,
+    description: 'Preço: +25% (1.25x)',
+    allowedCategories: ['Pistolas', 'Facas', 'Medicinas', 'Submetralhadoras', 'Máscaras', 'Mochilas', 'Rifles', 'Kits para Reparos', 'Capacetes', 'Trajes Loners', 'Granadas', 'Espingardas', 'Fuzis', 'Miras'],
+    allowedWithLimit: []
+  }
+};
+
+const TIER_GUIDELINE_TEXTS = {
+  tier1: 'Pistolas, Facas, Medicinas e Filtro de 1ª geração.',
+  tier2: 'Pistolas, Submetralhadoras, Espingardas (até 5k), Facas, Medicinas, Utensílios, Capacetes (até 4k), Coletes (4k), Máscaras, Filtros (até 2ª geração) e Mochilas.',
+  tier3: 'Pistolas, Submetralhadoras, Espingardas (até 5k), Fuzis (até 13k), Rifle SKS, Facas, Anexos, Medicinas, Utensílios, Kits para reparo (EXCETO D), Capacetes (até 5k), Coletes (até 5k), Máscaras, Filtros (até 4ª geração) e Mochilas.',
+  tier4: 'Pistolas, Submetralhadoras, Espingardas (até 20k), Fuzis (até 15k), Rifle SKS, Facas, Anexos, Medicinas, Utensílios, Kits para reparo (todos), Capacetes (todos), Coletes (todos), Máscaras, Filtros e Mochilas.',
+  tier5: 'Pistolas, Submetralhadoras, Espingardas, Fuzis, Rifle SKS, Facas, Anexos, Medicinas, Utensílios, Kits para reparo, Capacetes, Coletes, Máscaras, Filtros, Mochilas e Miras.'
+};
+
+/* ============================================================================
+   MAIN TERMINAL CLASS
+   ============================================================================ */
 class WardCommandTerminal {
   constructor() {
     this.craftingData = [];
@@ -11,10 +86,11 @@ class WardCommandTerminal {
     this.personnelData = [];
     this.documentsData = [];
 
-    this.activeSection = 'dashboard'; // dashboard | crafting | vendors | ward-prices | map | personnel | documents
+    this.activeSection = 'dashboard';
     this.selectedStationId = null;
     this.selectedVendorId = null;
-    this.selectedLonerTier = 'base'; // 'base' | 'tier1' | 'tier2' | 'tier3' | 'tier4' | 'tier5'
+    this.selectedLonerTier = 'base';
+    this.selectedVendorCategory = 'TODOS'; // category filter for vendor
     this.searchQuery = '';
   }
 
@@ -24,20 +100,16 @@ class WardCommandTerminal {
     this.setupSidebarNavigation();
     this.setupTacticalSearch();
     this.handleRouting();
-
     window.addEventListener('hashchange', () => this.handleRouting());
   }
 
   startClock() {
     const clockEl = document.getElementById('terminal-clock');
-    const updateTime = () => {
-      const now = new Date();
-      if (clockEl) {
-        clockEl.textContent = now.toLocaleTimeString('pt-BR', { hour12: false });
-      }
+    const tick = () => {
+      if (clockEl) clockEl.textContent = new Date().toLocaleTimeString('pt-BR', { hour12: false });
     };
-    updateTime();
-    setInterval(updateTime, 1000);
+    tick();
+    setInterval(tick, 1000);
   }
 
   async loadAllDatasets() {
@@ -49,7 +121,6 @@ class WardCommandTerminal {
         fetch('data/personnel.json'),
         fetch('data/documents.json')
       ]);
-
       this.craftingData = await craftRes.json();
       this.vendorsData = await vendRes.json();
       this.wardPricesData = await wardRes.json();
@@ -93,13 +164,11 @@ class WardCommandTerminal {
   handleRouting() {
     const hash = window.location.hash.replace('#', '').trim();
     const validSections = ['dashboard', 'crafting', 'vendors', 'ward-prices', 'map', 'personnel', 'documents'];
-
     this.activeSection = validSections.includes(hash) ? hash : 'dashboard';
 
     document.querySelectorAll('.nav-link-btn').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-section') === this.activeSection);
     });
-
     document.querySelectorAll('.stage-view-panel').forEach(panel => {
       panel.classList.toggle('active', panel.id === `view-${this.activeSection}`);
     });
@@ -109,28 +178,55 @@ class WardCommandTerminal {
 
   renderCurrentView() {
     switch (this.activeSection) {
-      case 'dashboard':
-        this.renderDashboard();
-        break;
-      case 'crafting':
-        this.renderCrafting();
-        break;
-      case 'vendors':
-        this.renderVendors();
-        break;
-      case 'ward-prices':
-        this.renderWardPrices();
-        break;
-      case 'map':
-        this.renderTacticalMap();
-        break;
-      case 'personnel':
-        this.renderPersonnel();
-        break;
-      case 'documents':
-        this.renderDocuments();
-        break;
+      case 'dashboard':   this.renderDashboard();   break;
+      case 'crafting':    this.renderCrafting();     break;
+      case 'vendors':     this.renderVendors();      break;
+      case 'ward-prices': this.renderWardPrices();   break;
+      case 'map':         this.renderTacticalMap();  break;
+      case 'personnel':   this.renderPersonnel();    break;
+      case 'documents':   this.renderDocuments();    break;
     }
+  }
+
+  /* ==========================================================================
+     TIER HELPERS
+     ========================================================================== */
+
+  /** Returns true if item is available for sale at the given tier */
+  isItemAllowedAtTier(item, tier) {
+    if (tier === 'base') return true;
+    if (item.noLoner === true) return false;
+
+    const cfg = TIER_CONFIG[tier];
+    if (!cfg) return false;
+
+    const cat = item.category;
+    const price = item.price;
+
+    // Check unconditionally allowed categories
+    if (cfg.allowedCategories && cfg.allowedCategories.includes(cat)) return true;
+
+    // Check categories with price limits
+    if (cfg.allowedWithLimit) {
+      for (const rule of cfg.allowedWithLimit) {
+        if (rule.categories.includes(cat)) {
+          if (rule.maxPrice === null || price <= rule.maxPrice) return true;
+          return false; // category matches but price exceeds limit
+        }
+      }
+    }
+
+    return false;
+  }
+
+  calculateLonerPrice(basePrice, tier) {
+    const cfg = TIER_CONFIG[tier];
+    if (!cfg || cfg.multiplier === 1) return basePrice;
+    return Math.round(basePrice * cfg.multiplier);
+  }
+
+  isWardVendor(vendorId) {
+    return vendorId === 'ward-sul' || vendorId === 'ward-norte' || vendorId.startsWith('ward-');
   }
 
   /* ==========================================================================
@@ -150,7 +246,7 @@ class WardCommandTerminal {
   }
 
   /* ==========================================================================
-     2. CRAFTING (LOGISTICS & WORKBENCHES)
+     2. CRAFTING
      ========================================================================== */
   renderCrafting() {
     const tabsContainer = document.getElementById('crafting-station-tabs');
@@ -191,10 +287,9 @@ class WardCommandTerminal {
     const q = this.normalize(this.searchQuery);
     const filtered = (currentStation.recipes || []).filter(recipe => {
       if (!q) return true;
-      const nameM = this.normalize(recipe.name).includes(q);
-      const catM = this.normalize(recipe.category).includes(q);
-      const matM = (recipe.materials || []).some(m => this.normalize(m.name).includes(q));
-      return nameM || catM || matM;
+      return this.normalize(recipe.name).includes(q)
+        || this.normalize(recipe.category).includes(q)
+        || (recipe.materials || []).some(m => this.normalize(m.name).includes(q));
     });
 
     if (filtered.length === 0) {
@@ -216,7 +311,6 @@ class WardCommandTerminal {
             </div>
             <i class="fas fa-cube" style="color:var(--text-dim);"></i>
           </div>
-
           <div style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; margin-bottom:0.45rem;">Materiais de Montagem:</div>
           <ul class="recipe-mat-list">
             ${(recipe.materials || []).map(mat => `
@@ -232,31 +326,14 @@ class WardCommandTerminal {
   }
 
   /* ==========================================================================
-     3. VENDORS & LONER TIER SYSTEM
+     3. VENDORS — with Tier filtering + Category filter bar
      ========================================================================== */
-  calculateLonerPrice(basePrice, tier) {
-    switch (tier) {
-      case 'tier1': // 50~99 REP: 3x
-        return basePrice * 3;
-      case 'tier2': // 100~299 REP: 2x
-        return basePrice * 2;
-      case 'tier3': // 300~499 REP: +75%
-        return Math.round(basePrice * 1.75);
-      case 'tier4': // 500~999 REP: +50%
-        return Math.round(basePrice * 1.5);
-      case 'tier5': // 1000+ REP: +25%
-        return Math.round(basePrice * 1.25);
-      default: // base WARD
-        return basePrice;
-    }
-  }
-
   renderVendors() {
     const cardsContainer = document.getElementById('vendors-selector-cards');
     const tableContainer = document.getElementById('vendors-inventory-table');
     if (!cardsContainer || !tableContainer) return;
 
-    // Vendor Selection Units
+    // Vendor card selector
     cardsContainer.innerHTML = this.vendorsData.map(v => {
       const active = v.id === this.selectedVendorId ? 'active' : '';
       return `
@@ -270,6 +347,7 @@ class WardCommandTerminal {
     cardsContainer.querySelectorAll('.vendor-unit-card').forEach(card => {
       card.addEventListener('click', (e) => {
         this.selectedVendorId = e.currentTarget.getAttribute('data-vendor');
+        this.selectedVendorCategory = 'TODOS'; // reset category filter when switching vendors
         this.renderVendors();
       });
     });
@@ -277,114 +355,91 @@ class WardCommandTerminal {
     const currentVendor = this.vendorsData.find(v => v.id === this.selectedVendorId) || this.vendorsData[0];
     if (!currentVendor) return;
 
+    const isWard = this.isWardVendor(currentVendor.id);
+    const tier = isWard ? this.selectedLonerTier : 'base';
+
+    // Step 1: filter by tier (hide unavailable items for loner tiers)
+    const tierFiltered = (currentVendor.items || []).filter(it => this.isItemAllowedAtTier(it, tier));
+
+    // Step 2: collect unique categories from tier-filtered list
+    const allCategories = ['TODOS', ...new Set(tierFiltered.map(it => it.category))];
+
+    // Step 3: apply category filter
+    const catFiltered = tierFiltered.filter(it =>
+      this.selectedVendorCategory === 'TODOS' || it.category === this.selectedVendorCategory
+    );
+
+    // Step 4: apply text search
     const q = this.normalize(this.searchQuery);
-    const filtered = (currentVendor.items || []).filter(it => {
+    const finalItems = catFiltered.filter(it => {
       if (!q) return true;
       return this.normalize(it.name).includes(q) || this.normalize(it.category).includes(q);
     });
 
-    const isWardVendor = currentVendor.id === 'ward-sul' || currentVendor.id.includes('ward');
-
+    // --- Render ---
     tableContainer.innerHTML = `
-      <div style="padding:1.25rem; background:var(--ward-inset); border-bottom:1px solid var(--ward-border);">
-        <h3 style="font-size:1.2rem; font-weight:800; color:#fff;"><i class="fas fa-warehouse" style="color:var(--ward-orange);"></i> ${currentVendor.name}</h3>
-        <div style="font-size:0.8rem; color:var(--ward-orange-bright);"><i class="fas fa-location-dot"></i> ${currentVendor.location}</div>
+      <div style="padding:1.25rem 1.25rem 1rem; background:var(--ward-inset); border-bottom:1px solid var(--ward-border);">
+        <h3 style="font-size:1.2rem; font-weight:800; color:#fff; margin-bottom:0.25rem;">
+          <i class="fas fa-warehouse" style="color:var(--ward-orange);"></i> ${currentVendor.name}
+        </h3>
+        <div style="font-size:0.8rem; color:var(--ward-orange-bright);">
+          <i class="fas fa-location-dot"></i> ${currentVendor.location}
+        </div>
       </div>
 
-      ${isWardVendor ? `
-        <!-- Loner Reputation & Tier Interactive Bar -->
-        <div class="loner-tier-control-panel">
-          <div class="loner-tier-label">
-            <i class="fas fa-user-tag" style="color:var(--ward-orange);"></i>
-            <span>TABELA DE PREÇOS POR REPUTAÇÃO // CLASSIFICAÇÃO LONER:</span>
-          </div>
+      ${isWard ? this._renderTierPanel() : ''}
 
-          <div class="loner-tier-buttons-grid">
-            <button class="tier-selector-btn ${this.selectedLonerTier === 'base' ? 'active' : ''}" data-tier="base">
-              <strong>OFICIAL WARD</strong>
-              <span>Preço Base (1x)</span>
-            </button>
-            <button class="tier-selector-btn ${this.selectedLonerTier === 'tier1' ? 'active' : ''}" data-tier="tier1">
-              <strong>TIER 1 (50~99 REP)</strong>
-              <span>Preço: 3x (300%)</span>
-            </button>
-            <button class="tier-selector-btn ${this.selectedLonerTier === 'tier2' ? 'active' : ''}" data-tier="tier2">
-              <strong>TIER 2 (100~299 REP)</strong>
-              <span>Preço: 2x (200%)</span>
-            </button>
-            <button class="tier-selector-btn ${this.selectedLonerTier === 'tier3' ? 'active' : ''}" data-tier="tier3">
-              <strong>TIER 3 (300~499 REP)</strong>
-              <span>Preço: +75% (1.75x)</span>
-            </button>
-            <button class="tier-selector-btn ${this.selectedLonerTier === 'tier4' ? 'active' : ''}" data-tier="tier4">
-              <strong>TIER 4 (500~999 REP)</strong>
-              <span>Preço: +50% (1.5x)</span>
-            </button>
-            <button class="tier-selector-btn ${this.selectedLonerTier === 'tier5' ? 'active' : ''}" data-tier="tier5">
-              <strong>TIER 5 (1000+ REP)</strong>
-              <span>Preço: +25% (1.25x)</span>
-            </button>
-          </div>
+      <!-- Category Filter Bar -->
+      <div class="category-filter-bar" id="vendor-cat-filter">
+        ${allCategories.map(cat => `
+          <button class="cat-filter-btn ${cat === this.selectedVendorCategory ? 'active' : ''}" data-cat="${cat}">
+            ${cat}
+          </button>
+        `).join('')}
+      </div>
 
-          <!-- Tier Release Guidelines Panel -->
-          <div class="tier-guidelines-box">
-            <div style="font-weight:800; color:var(--ward-orange); margin-bottom:0.4rem; font-size:0.75rem;">
-              <i class="fas fa-clipboard-list"></i> DIRETRIZ DE LIBERAÇÃO DE VENDAS PARA LONERS POR TIER:
-            </div>
-            <ul class="tier-guidelines-list">
-              <li><strong>Tier 1:</strong> Pistolas, Facas, Medicinas e Filtro de 1ª geração.</li>
-              <li><strong>Tier 2:</strong> Pistolas, Submetralhadoras, Espingardas (até 5k), Facas, Medicinas, Utensílios, Capacetes (até 4k), Coletes (4k), Máscaras, Filtros (até 2ª geração) e Mochilas.</li>
-              <li><strong>Tier 3:</strong> Pistolas, Submetralhadoras, Espingardas (até 5k), Fuzis (até 13k), Rifle SKS, Facas, Anexos, Medicinas, Utensílios, Kits para reparo (EXCETO D), Capacetes (até 5k), Coletes (até 5k), Máscaras, Filtros (até 4ª geração) e Mochilas.</li>
-              <li><strong>Tier 4:</strong> Pistolas, Submetralhadoras, Espingardas (até 20k), Fuzis (até 15k), Rifle SKS, Facas, Anexos, Medicinas, Utensílios, Kits para reparo, Capacetes (todos), Coletes (todos), Máscaras, Filtros e Mochilas.</li>
-              <li><strong>Tier 5:</strong> Pistolas, Submetralhadoras, Espingardas, Fuzis, Rifle SKS, Facas, Anexos, Medicinas, Utensílios, Kits para reparo, Capacetes, Coletes, Máscaras, Filtros, Mochilas e Miras.</li>
-            </ul>
-          </div>
-        </div>
-      ` : ''}
+      <!-- Summary row -->
+      <div class="vendor-summary-row">
+        ${isWard && tier !== 'base'
+          ? `<span style="color:var(--ward-orange);">
+              <i class="fas fa-user-tag"></i>
+              MOSTRANDO APENAS ITENS LIBERADOS PARA ${TIER_CONFIG[tier].label}
+            </span>`
+          : '<span style="color:var(--text-dim);">TODOS OS ITENS DISPONÍVEIS</span>'
+        }
+        <span style="color:var(--text-dim);">${finalItems.length} ITEM(NS) LISTADO(S)</span>
+      </div>
 
       <table class="ward-military-table">
         <thead>
           <tr>
             <th>Item / Equipamento</th>
             <th>Categoria</th>
-            <th>Status / Disponibilidade</th>
             <th style="text-align:right;">
-              ${this.selectedLonerTier === 'base' ? 'Preço Base (₽)' : `Preço Loner [${this.selectedLonerTier.toUpperCase()}] (₽)`}
+              ${tier === 'base'
+                ? 'Preço Base (₽)'
+                : `Preço Loner [${TIER_CONFIG[tier].label}] (₽)`}
             </th>
           </tr>
         </thead>
         <tbody>
-          ${filtered.length === 0 ? `
+          ${finalItems.length === 0 ? `
             <tr>
-              <td colspan="4" style="text-align:center; padding:2.5rem; color:var(--text-dim);">
-                [ NENHUM ITEM DISPONÍVEL NO ESTOQUE ]
+              <td colspan="3" style="text-align:center; padding:2.5rem; color:var(--text-dim);">
+                [ NENHUM ITEM DISPONÍVEL PARA ESTE TIER / CATEGORIA ]
               </td>
             </tr>
-          ` : filtered.map(it => {
-            const isNoLoner = it.noLoner === true;
-            const finalPrice = this.calculateLonerPrice(it.price, isWardVendor ? this.selectedLonerTier : 'base');
-
+          ` : finalItems.map(it => {
+            const finalPrice = this.calculateLonerPrice(it.price, tier);
             return `
               <tr>
-                <td style="font-weight:700; color:#ffffff;">
-                  ${it.name}
-                  ${isNoLoner ? `<span class="no-loner-pill">EXCLUSIVO WARD // NÃO VENDE PARA LONER</span>` : ''}
-                </td>
+                <td style="font-weight:700; color:#ffffff;">${it.name}</td>
                 <td><span class="recipe-category-pill">${it.category}</span></td>
-                <td>
-                  ${isNoLoner ? `
-                    <span style="color:#ef4444; font-size:0.75rem; font-weight:700;">RESTRITO WARD</span>
-                  ` : `
-                    <span style="color:#22c55e; font-size:0.75rem; font-weight:700;">LIBERADO (CONFORME TIER)</span>
-                  `}
-                </td>
                 <td class="rouble-price-tag" style="text-align:right;">
-                  ${isNoLoner && this.selectedLonerTier !== 'base' ? `
-                    <span style="color:#ef4444; font-size:0.8rem;">INDISPONÍVEL P/ LONERS</span>
-                  ` : `
-                    ${this.formatRoubles(finalPrice)}
-                    ${this.selectedLonerTier !== 'base' && !isNoLoner ? `<div style="font-size:0.7rem; color:var(--text-dim); font-weight:normal;">(Base: ${this.formatRoubles(it.price)})</div>` : ''}
-                  `}
+                  ${this.formatRoubles(finalPrice)}
+                  ${tier !== 'base'
+                    ? `<div style="font-size:0.7rem; color:var(--text-dim); font-weight:normal;">Base: ${this.formatRoubles(it.price)}</div>`
+                    : ''}
                 </td>
               </tr>
             `;
@@ -393,13 +448,52 @@ class WardCommandTerminal {
       </table>
     `;
 
-    // Bind Tier button clicks
+    // Bind tier button events
     tableContainer.querySelectorAll('.tier-selector-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         this.selectedLonerTier = e.currentTarget.getAttribute('data-tier');
+        this.selectedVendorCategory = 'TODOS'; // reset category when changing tier
         this.renderVendors();
       });
     });
+
+    // Bind category filter button events
+    tableContainer.querySelectorAll('.cat-filter-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        this.selectedVendorCategory = e.currentTarget.getAttribute('data-cat');
+        this.renderVendors();
+      });
+    });
+  }
+
+  _renderTierPanel() {
+    const tier = this.selectedLonerTier;
+    return `
+      <div class="loner-tier-control-panel">
+        <div class="loner-tier-label">
+          <i class="fas fa-user-tag" style="color:var(--ward-orange);"></i>
+          <span>CLASSIFICAÇÃO DE REPUTAÇÃO LONER — AJUSTE O TIER DO COMPRADOR:</span>
+        </div>
+
+        <div class="loner-tier-buttons-grid">
+          ${['base', 'tier1', 'tier2', 'tier3', 'tier4', 'tier5'].map(t => `
+            <button class="tier-selector-btn ${tier === t ? 'active' : ''}" data-tier="${t}">
+              <strong>${TIER_CONFIG[t].label}</strong>
+              <span>${TIER_CONFIG[t].description}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        ${tier !== 'base' ? `
+          <div class="tier-guidelines-box">
+            <div style="font-weight:800; color:var(--ward-orange); margin-bottom:0.4rem; font-size:0.75rem;">
+              <i class="fas fa-clipboard-list"></i> ITENS LIBERADOS PARA ${TIER_CONFIG[tier].label}:
+            </div>
+            <p class="tier-guidelines-text">${TIER_GUIDELINE_TEXTS[tier]}</p>
+          </div>
+        ` : ''}
+      </div>
+    `;
   }
 
   /* ==========================================================================
@@ -427,7 +521,6 @@ class WardCommandTerminal {
               <i class="fas fa-crosshairs"></i> ${cat.category}
             </div>
             <p style="font-size:0.8rem; color:var(--text-dim); margin-bottom:0.75rem;">${cat.description}</p>
-
             <div class="technical-table-wrapper">
               <table class="ward-military-table">
                 <thead>
@@ -464,7 +557,7 @@ class WardCommandTerminal {
      5. TACTICAL SECTOR MAP
      ========================================================================== */
   renderTacticalMap() {
-    // Rendered via HTML grid
+    // Rendered via static HTML grid in index.html
   }
 
   /* ==========================================================================
