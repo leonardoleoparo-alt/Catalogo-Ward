@@ -1,0 +1,29 @@
+[
+  {
+    "id": "DOC-W-04-0192",
+    "classification": "CONFIDENCIAL // SIRCAA",
+    "title": "DIRETRIZ OPERACIONAL: PROTOCOLO DE REQUISIÇÃO DE ARTEFATOS",
+    "date": "14.NOV.2026 // 04:15",
+    "issuer": "COMANDO CENTRAL WARD // CORONEL KORSHUNOV",
+    "content": "Fica estabelecido que todas as forças de patrulha e stalkers autorizados devem priorizar a coleta e entrega direta de artefatos anômalos de grau quântico (Compass, Oasis, Moonlight) aos postos de controle da WARD. A retenção não autorizada de tais espécimes constitui violação direta do Tratado da Zona e autoriza neutralização imediata.",
+    "status": "EM VIGOR"
+  },
+  {
+    "id": "DOC-W-02-0884",
+    "classification": "RESTRITO // NÍVEL III",
+    "title": "RELATÓRIO DE INCURSÃO AO LABORATÓRIO X-18",
+    "date": "02.OUT.2026 // 19:40",
+    "issuer": "ESQUADRÃO TÁTICO W-0194 // CAP. VOVA",
+    "content": "A equipe de incursão penetrou no segundo subsolo da instalação industrial. Foram detectadas fortes flutuações de campo psiônico acompanhadas de manifestações anômalas térmicas. Três pendrives criptografados e uma planta de ventilação foram recuperados e despachados para a intendência.",
+    "status": "ARQUIVADO"
+  },
+  {
+    "id": "DOC-W-07-0041",
+    "classification": "ORDEM DO DIA",
+    "title": "CONDUTA E TABELA DE REMUNERAÇÃO POR PARTES DE MUTANTES",
+    "date": "28.AGO.2026 // 08:00",
+    "issuer": "LOGÍSTICA E INTENDÊNCIA WARD",
+    "content": "Com o aumento da atividade hostil nas rotas de trânsito, a divisão de bio-pesquisa da WARD atualizou os valores de bonificação em Rublos (₽) pagos imediatamente a qualquer operador ou stalker que entregar órgãos intactos de Controllers, Bloodsuckers e Pseudogigantes.",
+    "status": "CIRCULAÇÃO PÚBLICA"
+  }
+]

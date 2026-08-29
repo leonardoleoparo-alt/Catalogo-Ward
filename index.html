@@ -3,121 +3,425 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WARD // FIELD DATABASE — Exclusion Zone Terminal</title>
-  <meta name="description" content="Base de dados tática da WARD na Zona de Exclusão. Receitas de crafting por bancada, inventário de comerciantes e cotação de compra WARD.">
+  <title>WARD // INTERNAL OPERATIONS NETWORK — ВАРТА</title>
+  <meta name="description" content="Sistema militar restrito de comando, logística, inteligência e requisições da WARD na Zona de Exclusão.">
 
-  <!-- Fontes Militares & Técnicas -->
+  <!-- Fontes Técnicas & Militares -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
-  <!-- Estilos Militares da WARD -->
+  <!-- Folha de Estilo Tática WARD -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- Header Operacional -->
-  <header class="terminal-header">
-    <div class="container header-row">
-      <div class="ward-brand">
-        <div class="ward-logo-box">
-          <i class="fas fa-shield-halved"></i>
-        </div>
-        <div class="ward-titles">
-          <div class="ward-main-title">WARD // FIELD DATABASE</div>
-          <div class="ward-sub-title">SISTEMA INTERNO DE CONSULTA &bull; ZONA DE EXCLUSÃO</div>
-        </div>
-      </div>
+  <div class="ward-terminal-layout">
 
-      <div class="terminal-status-badge">
-        <span class="status-dot"></span>
-        <span>TERMINAL ATIVO // CANAL MILITAR SEGURO</span>
+    <!-- =======================================================================
+         TOP MILITARY HEADER
+         ======================================================================= -->
+    <header class="ward-header">
+      <div class="header-container">
+        
+        <!-- WARD Institutional Chevron & Titles -->
+        <div class="ward-brand-identity">
+          <div class="ward-chevron-seal">
+            <i class="fas fa-shield-halved"></i>
+          </div>
+          <div class="ward-titles">
+            <div class="ward-title-main">
+              WARD <span class="cyrillic-mark">ВАРТА</span> // OPERATIONS NETWORK
+            </div>
+            <div class="ward-subtitle">
+              ZONE CONTROL &bull; PROTOCOLO SIRCAA &bull; TERMINAL TÁTICO MILITAR
+            </div>
+          </div>
+        </div>
+
+        <!-- Telemetry Live Nodes -->
+        <div class="header-telemetry">
+          <div class="telemetry-node">
+            <span class="telemetry-label">ESTADO DA REDE</span>
+            <span class="telemetry-value active-green">
+              <span class="live-beacon"></span> ENLACE ATIVO
+            </span>
+          </div>
+
+          <div class="telemetry-node">
+            <span class="telemetry-label">NÍVEL DE AMEAÇA</span>
+            <span class="telemetry-value active-orange">ELEVADO // SETOR 04</span>
+          </div>
+
+          <div class="telemetry-node">
+            <span class="telemetry-label">HORÁRIO OPERACIONAL</span>
+            <span class="telemetry-value" id="terminal-clock">00:00:00</span>
+          </div>
+
+          <div class="telemetry-node">
+            <span class="telemetry-label">AUTORIZAÇÃO</span>
+            <span class="telemetry-value" style="color:var(--ward-orange);">NÍVEL III // TÁTICO</span>
+          </div>
+        </div>
+
       </div>
+    </header>
+
+    <!-- =======================================================================
+         COMMAND FRAME: SIDEBAR + STAGE
+         ======================================================================= -->
+    <div class="terminal-body">
+      
+      <!-- Operational Sidebar -->
+      <aside class="ward-sidebar">
+        
+        <div>
+          <div class="sidebar-group-title">
+            <span>01 &bull; COMANDO & CONTROLE</span>
+            <i class="fas fa-satellite"></i>
+          </div>
+          <ul class="sidebar-nav-list">
+            <li class="sidebar-nav-item">
+              <button class="nav-link-btn active" data-section="dashboard">
+                <span class="nav-code">01</span>
+                <i class="fas fa-chart-pie"></i> Painel de Operações
+              </button>
+            </li>
+            <li class="sidebar-nav-item">
+              <button class="nav-link-btn" data-section="map">
+                <span class="nav-code">02</span>
+                <i class="fas fa-map-location-dot"></i> Mapa Tático da Zona
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="sidebar-group-title">
+            <span>02 &bull; LOGÍSTICA & ECONOMIA</span>
+            <i class="fas fa-boxes-stacked"></i>
+          </div>
+          <ul class="sidebar-nav-list">
+            <li class="sidebar-nav-item">
+              <button class="nav-link-btn" data-section="crafting">
+                <span class="nav-code">03</span>
+                <i class="fas fa-hammer"></i> Crafting // Bancadas
+              </button>
+            </li>
+            <li class="sidebar-nav-item">
+              <button class="nav-link-btn" data-section="vendors">
+                <span class="nav-code">04</span>
+                <i class="fas fa-store"></i> Arsenal WARD & Comerciantes
+              </button>
+            </li>
+            <li class="sidebar-nav-item">
+              <button class="nav-link-btn" data-section="ward-prices">
+                <span class="nav-code">05</span>
+                <i class="fas fa-hand-holding-dollar"></i> Requisições & Mutantes
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="sidebar-group-title">
+            <span>03 &bull; PESSOAL & INTELIGÊNCIA</span>
+            <i class="fas fa-folder-closed"></i>
+          </div>
+          <ul class="sidebar-nav-list">
+            <li class="sidebar-nav-item">
+              <button class="nav-link-btn" data-section="personnel">
+                <span class="nav-code">06</span>
+                <i class="fas fa-id-card"></i> Fichas de Operadores
+              </button>
+            </li>
+            <li class="sidebar-nav-item">
+              <button class="nav-link-btn" data-section="documents">
+                <span class="nav-code">07</span>
+                <i class="fas fa-file-contract"></i> Arquivos Confidenciais
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- System Info Stamp -->
+        <div class="sidebar-terminal-info">
+          <div>TERMINAL ID: <strong>W-TERM-047</strong></div>
+          <div>CRIPTOGRAFIA: <strong>AES-256 MIL</strong></div>
+          <div>DIRETRIZ: <strong>ORDEM &bull; CONTROLE &bull; ZONA</strong></div>
+        </div>
+
+      </aside>
+
+      <!-- Main Operational Stage -->
+      <main class="operational-stage">
+
+        <!-- Universal Tactical Search Bar -->
+        <section class="stage-search-box">
+          <i class="fas fa-search search-icon-fixed"></i>
+          <input type="text" id="stage-search-input" class="search-input-field" placeholder="BUSCA TÁTICA: DIGITE ITEM, ARTEFATO, PARTE DE MUTANTE, OPERADOR OU DOCUMENTO..." autocomplete="off">
+        </section>
+
+        <!-- ===================================================================
+             VIEW 1: COMMAND DASHBOARD
+             =================================================================== -->
+        <section id="view-dashboard" class="stage-view-panel active">
+          
+          <div class="stage-header-strip">
+            <h2 class="stage-title"><i class="fas fa-tower-observation"></i> CENTRO DE OPERAÇÕES &bull; PAINEL DE CONTROLE</h2>
+            <span class="stage-classification-tag">CLASSIFICAÇÃO: USO INTERNO WARD</span>
+          </div>
+
+          <!-- Telemetry Strip -->
+          <div class="telemetry-grid-4">
+            <div class="telemetry-card">
+              <div class="telemetry-card-title">STATUS DA ZONA</div>
+              <div class="telemetry-card-val" style="color:#22c55e;">ESTÁVEL</div>
+              <div class="telemetry-card-sub">EMISSÃO PSI: NORMAL</div>
+            </div>
+            <div class="telemetry-card">
+              <div class="telemetry-card-title">OPERAÇÕES ATIVAS</div>
+              <div class="telemetry-card-val" id="dash-active-ops">14</div>
+              <div class="telemetry-card-sub">PATRULHAS EM CAMPO</div>
+            </div>
+            <div class="telemetry-card">
+              <div class="telemetry-card-title">EFETIVO REGISTRADO</div>
+              <div class="telemetry-card-val" id="dash-personnel-count">4</div>
+              <div class="telemetry-card-sub">OPERADORES HOMOLOGADOS</div>
+            </div>
+            <div class="telemetry-card">
+              <div class="telemetry-card-title">ESQUEMAS DE LOGÍSTICA</div>
+              <div class="telemetry-card-val" id="dash-supplies-count">10</div>
+              <div class="telemetry-card-sub">RECEITAS CATALOGADAS</div>
+            </div>
+          </div>
+
+          <!-- Split Grid: Event Log + Protocols -->
+          <div class="dashboard-split-grid">
+            
+            <div class="command-box">
+              <div class="command-box-title">
+                <i class="fas fa-terminal" style="color:var(--ward-orange);"></i> LOG DE EVENTOS OPERACIONAIS (TEMPO REAL)
+              </div>
+              <ul class="event-log-list">
+                <li class="event-log-item">
+                  <div class="event-log-time">[23:40:12] // PATRULHA TÁTICA W-0194</div>
+                  <div>Incursão concluída nos limites de Yantar. Amostra de cérebro de Controller e 2 pendrives entregues no posto central.</div>
+                </li>
+                <li class="event-log-item">
+                  <div class="event-log-time">[22:15:08] // INTENDÊNCIA WARD</div>
+                  <div>Novo lote de coletes balísticos Mk-4 e fuzis de precisão disponibilizado no arsenal para operadores credenciados.</div>
+                </li>
+                <li class="event-log-item">
+                  <div class="event-log-time">[19:50:33] // RECONHECIMENTO SIRCAA</div>
+                  <div>Atividade de anomalia térmica detectada no Quadrante 17-B. Acesso restrito a trajes com proteção reforçada.</div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="command-box">
+              <div class="command-box-title">
+                <i class="fas fa-shield-halved" style="color:var(--ward-orange);"></i> DIRETRIZES DA WARD NA ZONA
+              </div>
+              <div style="font-size:0.85rem; color:#cfd8cf; line-height:1.6;">
+                <p style="margin-bottom:0.75rem;">
+                  A WARD mantém a autoridade civil e militar no perímetro da Zona de Exclusão.
+                </p>
+                <div style="background:var(--ward-inset); border-left:3px solid var(--ward-orange); padding:0.65rem 0.85rem; font-size:0.8rem; margin-bottom:0.75rem;">
+                  <strong>REGRA FUNDAMENTAL:</strong> Todo e qualquer artefato anômalos ou documento de pesquisa soviética deve ser obrigatoriamente encaminhado aos postos de controle da WARD para remuneração oficial em Rublos.
+                </div>
+                <div style="font-size:0.75rem; color:var(--text-dim);">
+                  CÓDIGO OPERACIONAL: <strong>WARD-CONTROL-PROTOCOL-7</strong>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ===================================================================
+             VIEW 2: CRAFTING WORKBENCHES
+             =================================================================== -->
+        <section id="view-crafting" class="stage-view-panel">
+          
+          <div class="stage-header-strip">
+            <h2 class="stage-title"><i class="fas fa-hammer"></i> LOGÍSTICA &bull; BANCADAS DE MONTAGEM E MANUTENÇÃO</h2>
+            <span class="stage-classification-tag">SISTEMA DE PRODUÇÃO TÁTICA</span>
+          </div>
+
+          <!-- Workbench Station Tabs -->
+          <nav id="crafting-station-tabs" class="crafting-stations-selector" aria-label="Selecione a bancada">
+            <!-- Rendered by app.js -->
+          </nav>
+
+          <!-- Station Header Info -->
+          <div id="crafting-station-banner" class="station-banner-box">
+            <!-- Rendered by app.js -->
+          </div>
+
+          <!-- Recipes Matrix Grid -->
+          <div id="crafting-recipes-grid" class="recipes-matrix-grid">
+            <!-- Rendered by app.js -->
+          </div>
+
+        </section>
+
+        <!-- ===================================================================
+             VIEW 3: VENDORS & WARD ARSENAL
+             =================================================================== -->
+        <section id="view-vendors" class="stage-view-panel">
+          
+          <div class="stage-header-strip">
+            <h2 class="stage-title"><i class="fas fa-warehouse"></i> ARSENAL WARD & COMERCIANTES DA ZONA</h2>
+            <span class="stage-classification-tag">COTAÇÃO OFICIAL DE ITENS (₽)</span>
+          </div>
+
+          <!-- Vendor Selector Cards -->
+          <div id="vendors-selector-cards" class="vendor-cards-grid">
+            <!-- Rendered by app.js -->
+          </div>
+
+          <!-- Vendor Inventory Table -->
+          <div id="vendors-inventory-table" class="technical-table-wrapper">
+            <!-- Rendered by app.js -->
+          </div>
+
+        </section>
+
+        <!-- ===================================================================
+             VIEW 4: WARD BUYING PRICES (REQUISITIONS & MUTANTS)
+             =================================================================== -->
+        <section id="view-ward-prices" class="stage-view-panel">
+          
+          <div class="stage-header-strip">
+            <h2 class="stage-title"><i class="fas fa-hand-holding-dollar"></i> TABELA DE REQUISIÇÃO &bull; A WARD PAGA AO JOGADOR</h2>
+            <span class="stage-classification-tag">PAGAMENTO IMEDIATO EM RUBLOS</span>
+          </div>
+
+          <!-- Official Directive Banner -->
+          <div class="ward-directive-banner">
+            <div class="ward-directive-title">
+              <i class="fas fa-triangle-exclamation" style="color:var(--ward-orange);"></i>
+              DIRETRIZ DE ENTREGA E RECOMPENSA FINANCEIRA
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.4;">
+              Esta tabela estipula os valores oficiais pagos pela Intendência da WARD aos operadores e stalkers pela entrega de partes biológicas de mutantes, artefatos anômalos e inteligência classificada.
+            </p>
+          </div>
+
+          <!-- Dynamic Categorized Matrix -->
+          <div id="ward-prices-matrix">
+            <!-- Rendered by app.js -->
+          </div>
+
+        </section>
+
+        <!-- ===================================================================
+             VIEW 5: TACTICAL SECTOR MAP
+             =================================================================== -->
+        <section id="view-map" class="stage-view-panel">
+          
+          <div class="stage-header-strip">
+            <h2 class="stage-title"><i class="fas fa-map-location-dot"></i> MAPA TÁTICO &bull; CONTROLE DE SETORES DA ZONA</h2>
+            <span class="stage-classification-tag">SISTEMA TOPOGRÁFICO SIRCAA</span>
+          </div>
+
+          <div class="tactical-map-viewport">
+            <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--ward-orange); border-bottom:1px solid var(--ward-border); padding-bottom:0.5rem;">
+              <span>GRADE TÁTICA: <strong>SIRCAA-ZONE-GRID-44</strong></span>
+              <span>COORDENADAS CENTRAIS: <strong>51°23'22\"N 30°05'58\"E</strong></span>
+            </div>
+
+            <!-- Map Grid Matrix Nodes -->
+            <div class="map-grid-matrix">
+              
+              <div class="map-sector-node ward-controlled">
+                <div class="sector-code">SETOR 01 // QUADRANTE A-1</div>
+                <div class="sector-name">QG Central WARD & Arsenal</div>
+                <div class="sector-status-tag" style="color:#22c55e;">CONTROLE TOTAL WARD &bull; SEGURO</div>
+              </div>
+
+              <div class="map-sector-node ward-controlled">
+                <div class="sector-code">SETOR 02 // QUADRANTE B-3</div>
+                <div class="sector-name">Posto Avançado Sul & Oficina</div>
+                <div class="sector-status-tag" style="color:#22c55e;">CONTROLE TOTAL WARD &bull; GUARNICIONADO</div>
+              </div>
+
+              <div class="map-sector-node">
+                <div class="sector-code">SETOR 03 // QUADRANTE C-2</div>
+                <div class="sector-name">Complexo Industrial Rostok</div>
+                <div class="sector-status-tag" style="color:var(--ward-orange);">ZONA NEUTRA &bull; TRÂNSITO COMERCIAL</div>
+              </div>
+
+              <div class="map-sector-node">
+                <div class="sector-code">SETOR 04 // QUADRANTE D-7</div>
+                <div class="sector-name">Laboratórios Subterrâneos X-18</div>
+                <div class="sector-status-tag" style="color:#ef4444;">ALTO RISCO PSIÔNICO &bull; RESTRITO</div>
+              </div>
+
+              <div class="map-sector-node">
+                <div class="sector-code">SETOR 05 // QUADRANTE E-4</div>
+                <div class="sector-name">Bunker Científico Yanov</div>
+                <div class="sector-status-tag" style="color:#22c55e;">EQUIPE CIENTÍFICA SIRCAA &bull; ATIVO</div>
+              </div>
+
+              <div class="map-sector-node">
+                <div class="sector-code">SETOR 06 // QUADRANTE F-9</div>
+                <div class="sector-name">Campos Anômalos do Norte</div>
+                <div class="sector-status-tag" style="color:#ef4444;">RADIAÇÃO CRÍTICA &bull; COLETA DE ARTEFATOS</div>
+              </div>
+
+            </div>
+
+            <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-dim); border-top:1px solid var(--ward-border); padding-top:0.5rem;">
+              <span>RADIAÇÃO AMBIENTAL MÉDIA: <strong>0.14 mSv/h</strong></span>
+              <span>PATRULHAS EM MONITORAMENTO: <strong>08 ESQUADRÕES</strong></span>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ===================================================================
+             VIEW 6: PERSONNEL DOSSIERS & TRUST INDEX
+             =================================================================== -->
+        <section id="view-personnel" class="stage-view-panel">
+          
+          <div class="stage-header-strip">
+            <h2 class="stage-title"><i class="fas fa-id-card"></i> PESSOAL &bull; FICHAS MILITARES & ÍNDICE DE CONFIANÇA</h2>
+            <span class="stage-classification-tag">REGISTRO OFICIAL DE OPERADORES</span>
+          </div>
+
+          <div id="personnel-dossiers-grid" class="personnel-dossier-grid">
+            <!-- Rendered by app.js -->
+          </div>
+
+        </section>
+
+        <!-- ===================================================================
+             VIEW 7: DIGITIZED CLASSIFIED ARCHIVES
+             =================================================================== -->
+        <section id="view-documents" class="stage-view-panel">
+          
+          <div class="stage-header-strip">
+            <h2 class="stage-title"><i class="fas fa-file-contract"></i> ARQUIVOS &bull; ORDENS E RELATÓRIOS CLASSIFICADOS</h2>
+            <span class="stage-classification-tag">DOCUMENTAÇÃO MILITAR OFICIAL</span>
+          </div>
+
+          <div id="classified-docs-stack" class="archives-stack">
+            <!-- Rendered by app.js -->
+          </div>
+
+        </section>
+
+      </main>
+
     </div>
-  </header>
 
-  <!-- Conteúdo Principal -->
-  <main class="container">
+  </div>
 
-    <!-- Navegação Principal -->
-    <nav class="section-nav-wrapper" aria-label="Navegação do Terminal">
-      <div class="section-nav">
-        <button class="nav-btn active" data-section="crafting">
-          <i class="fas fa-hammer"></i> CRAFTING // BANCADAS
-        </button>
-        <button class="nav-btn" data-section="vendors">
-          <i class="fas fa-store"></i> COMERCIANTES DA ZONA
-        </button>
-        <button class="nav-btn" data-section="ward-prices">
-          <i class="fas fa-hand-holding-dollar"></i> TABELA DE COMPRA DA WARD
-        </button>
-      </div>
-    </nav>
-
-    <!-- Busca Tática -->
-    <section class="zone-search-panel">
-      <div class="search-input-wrapper">
-        <i class="fas fa-search"></i>
-        <input type="text" id="terminal-search" class="terminal-search-input" placeholder="CONSULTA: DIGITE O NOME DO ITEM, ARTEFATO, PARTE DE MUTANTE OU MATERIAL..." autocomplete="off">
-        <button id="clear-search-btn" class="clear-search-btn" title="Limpar pesquisa">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 1: CRAFTING -->
-    <section id="view-crafting" class="terminal-view active">
-      <nav id="crafting-station-pills" class="location-selector-bar" aria-label="Selecione o local de crafting">
-        <!-- Renderizado dinamicamente -->
-      </nav>
-
-      <div id="crafting-station-header" class="station-header-box">
-        <!-- Renderizado dinamicamente -->
-      </div>
-
-      <div id="crafting-recipes-container" class="recipes-grid">
-        <!-- Renderizado dinamicamente -->
-      </div>
-    </section>
-
-    <!-- SEÇÃO 2: VENDORS -->
-    <section id="view-vendors" class="terminal-view">
-      <div id="vendor-selector-cards" class="vendor-selector-grid">
-        <!-- Renderizado dinamicamente -->
-      </div>
-
-      <div id="vendor-inventory-details" class="vendor-inventory-box">
-        <!-- Renderizado dinamicamente -->
-      </div>
-    </section>
-
-    <!-- SEÇÃO 3: WARD BUYING PRICES -->
-    <section id="view-ward-prices" class="terminal-view">
-      <div class="ward-requisition-banner">
-        <div class="ward-banner-title">
-          <i class="fas fa-triangle-exclamation" style="color:var(--ward-amber-bright);"></i>
-          DIRETRIZ DE REQUISIÇÃO // TABELA DE PAGAMENTOS
-        </div>
-        <p class="ward-banner-desc">
-          Valores pagos pela WARD por entregas de inteligência, partes de mutantes, artefatos anômalos e tecnologias resgatadas.
-        </p>
-      </div>
-
-      <div id="ward-prices-content">
-        <!-- Renderizado dinamicamente -->
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Rodapé 100% In-Universe (Roleplay) -->
-  <footer class="terminal-footer container">
-    <div class="tactical-stamp">[ WARD FIELD TERMINAL // NÍVEL DE ACESSO: OPERADOR // ZONA DE EXCLUSÃO DE CHERNOBYL ]</div>
-    <div>Transmissão cifrada via rede tática WARD &bull; Setor 04 &bull; Terminal de consulta direta.</div>
-  </footer>
-
-  <!-- Controlador da Aplicação -->
+  <!-- Controlador Tático Central -->
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

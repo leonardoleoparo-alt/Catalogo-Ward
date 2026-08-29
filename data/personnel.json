@@ -1,0 +1,66 @@
+[
+  {
+    "id": "W-0101",
+    "callsign": "KORSHUNOV",
+    "name": "Coronel Aleksandr Korshunov",
+    "rank": "Comandante Operacional WARD",
+    "clearance": "NÍVEL V // SUPREMO",
+    "trustIndex": 100,
+    "status": "EM COMANDO",
+    "sector": "QG Central WARD - Setor 01",
+    "operationsCount": 142,
+    "record": [
+      "Estabeleceu o perímetro de contenção SIRCAA no Setor 04",
+      "Comandou a pacificação do complexo industrial de Rostok",
+      "Autorizou o Protocolo W-07 para requisição de artefatos anômalos"
+    ]
+  },
+  {
+    "id": "W-0194",
+    "callsign": "VOVA",
+    "name": "Capitão Vladimir 'Vova' Reznov",
+    "rank": "Líder de Esquadrão Tático",
+    "clearance": "NÍVEL III // TÁTICO",
+    "trustIndex": 88,
+    "status": "EM PATRULHA ATIVA",
+    "sector": "Perímetro Yantar / Laboratórios X",
+    "operationsCount": 49,
+    "record": [
+      "14 incursões bem-sucedidas em campos de alta radiação",
+      "Recuperação de 6 relatórios confidenciais de pesquisa anômala",
+      "Neutralização de ameaça psiônica de nível Controller"
+    ]
+  },
+  {
+    "id": "W-0238",
+    "callsign": "RICHTER",
+    "name": "Tenente Alexey Richter",
+    "rank": "Especialista em Logística e Armeiro",
+    "clearance": "NÍVEL III // TÉCNICO",
+    "trustIndex": 92,
+    "status": "BASE OPERACIONAL",
+    "sector": "Oficina Balística - Setor Sul",
+    "operationsCount": 36,
+    "record": [
+      "Desenvolvimento de placas de blindagem cerâmica Nível IV",
+      "Supervisão da distribuição de munição perfurante AP",
+      "Manutenção da rede de suprimentos da WARD"
+    ]
+  },
+  {
+    "id": "W-0412",
+    "callsign": "TARAS",
+    "name": "Sargento Taras Boyko",
+    "rank": "Operador de Reconhecimento",
+    "clearance": "NÍVEL II // CAMPO",
+    "trustIndex": 79,
+    "status": "EM OPERAÇÃO",
+    "sector": "Zona de Exclusão - Pântanos",
+    "operationsCount": 21,
+    "record": [
+      "Mapeamento de anomalias elétricas no Setor 07",
+      "Entrega de espécimes e amostras biológicas de mutantes",
+      "Escolta de cientistas da equipe SIRCAA"
+    ]
+  }
+]

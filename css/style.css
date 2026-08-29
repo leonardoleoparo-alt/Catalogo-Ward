@@ -1,44 +1,39 @@
 /* ==========================================================================
-   WARD // FIELD DATABASE - EXCLUSION ZONE OPERATIONAL TERMINAL
-   Aesthetic: Military Utilitarian / S.T.A.L.K.E.R. Zone Tech / Tactical Console
+   WARD // INTERNAL OPERATIONS NETWORK (ВАРТА // SIRCAA)
+   S.T.A.L.K.E.R. 2 Heart of Chornobyl — Military Command Terminal
    ========================================================================== */
 
 :root {
-  /* Zone Military Color Scheme */
-  --zone-bg-darkest: #0a0d0b;
-  --zone-bg-dark: #101411;
-  --zone-bg-panel: #161b17;
-  --zone-bg-panel-hover: #1c241e;
-  --zone-bg-inset: #0d110e;
+  /* Core WARD Tactical Palette */
+  --ward-black: #080a08;
+  --ward-darkest: #0e120f;
+  --ward-panel: #141915;
+  --ward-panel-elevated: #1a221b;
+  --ward-panel-hover: #222c23;
+  --ward-inset: #0a0d0a;
 
-  /* Military Accents */
-  --ward-green: #4d7c0f;
-  --ward-green-light: #65a30d;
-  --ward-green-glow: rgba(101, 163, 13, 0.2);
-  --ward-olive: #3f4e38;
-  --ward-amber: #d97706;
-  --ward-amber-bright: #fbbf24;
-  --ward-rust: #b45309;
-  --ward-red: #ef4444;
+  /* Institutional WARD Orange & Accents */
+  --ward-orange: #ff5500;
+  --ward-orange-bright: #ff6a00;
+  --ward-orange-dim: #c2410c;
+  --ward-orange-glow: rgba(255, 85, 0, 0.25);
+  --ward-orange-border: rgba(255, 85, 0, 0.6);
 
-  /* Technical Borders & Lines */
-  --border-technical: #2a342b;
-  --border-technical-bright: #3f4f41;
-  --border-amber: rgba(217, 119, 6, 0.4);
+  /* Military Metal & Concrete */
+  --ward-border: #273328;
+  --ward-border-subtle: #1c261e;
+  --ward-border-bright: #3d4f3f;
+  
+  /* Tactical Text */
+  --text-pure: #ffffff;
+  --text-stenciled: #e2e8e2;
+  --text-muted: #9aa89b;
+  --text-dim: #556656;
+  --text-alert: #ef4444;
 
   /* Typography */
-  --text-main: #e2e8f0;
-  --text-muted: #94a3b8;
-  --text-dim: #526354;
-  --text-green: #84cc16;
-  --text-amber: #fbbf24;
-
-  /* Fonts */
   --font-mono: 'JetBrains Mono', 'Courier New', monospace;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-
-  --radius-tactical: 3px;
-  --radius-sm: 4px;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 *, *::before, *::after {
@@ -48,80 +43,105 @@
 }
 
 body {
-  font-family: var(--font-sans);
-  background-color: var(--zone-bg-darkest);
-  color: var(--text-main);
-  line-height: 1.5;
+  font-family: var(--font-mono);
+  background-color: var(--ward-black);
+  color: var(--text-stenciled);
+  line-height: 1.45;
   min-height: 100vh;
   position: relative;
+  overflow-x: hidden;
   background-image: 
-    linear-gradient(rgba(10, 13, 11, 0.94), rgba(10, 13, 11, 0.94)),
-    repeating-linear-gradient(0deg, rgba(42, 52, 43, 0.15) 0px, rgba(42, 52, 43, 0.15) 1px, transparent 1px, transparent 24px),
-    repeating-linear-gradient(90deg, rgba(42, 52, 43, 0.15) 0px, rgba(42, 52, 43, 0.15) 1px, transparent 1px, transparent 24px);
+    linear-gradient(rgba(8, 10, 8, 0.95), rgba(8, 10, 8, 0.95)),
+    repeating-linear-gradient(0deg, rgba(39, 51, 40, 0.18) 0px, rgba(39, 51, 40, 0.18) 1px, transparent 1px, transparent 20px),
+    repeating-linear-gradient(90deg, rgba(39, 51, 40, 0.18) 0px, rgba(39, 51, 40, 0.18) 1px, transparent 1px, transparent 20px);
   background-attachment: fixed;
 }
 
-/* Custom Tactical Scrollbar */
+/* Subtle CRT Scanline Effect */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+  background-size: 100% 3px;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--zone-bg-dark);
+  background: var(--ward-darkest);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--ward-olive);
-  border-radius: var(--radius-tactical);
+  background: var(--ward-border-bright);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--ward-green);
+  background: var(--ward-orange);
 }
 
-.container {
-  width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0 1.25rem;
+/* Master Layout Framework */
+.ward-terminal-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 /* ==========================================================================
-   TOP MILITARY HEADER & STATUS BAR
+   TOP MILITARY EQUIPMENT HEADER
    ========================================================================== */
-.terminal-header {
-  background: var(--zone-bg-dark);
-  border-bottom: 2px solid var(--border-technical);
-  padding: 0.85rem 0;
+.ward-header {
+  background: var(--ward-darkest);
+  border-bottom: 2px solid var(--ward-border);
+  padding: 0.65rem 1.25rem;
   position: sticky;
   top: 0;
   z-index: 100;
-  backdrop-filter: blur(8px);
 }
 
-.header-row {
+.header-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.5rem;
   flex-wrap: wrap;
 }
 
-.ward-brand {
+.ward-brand-identity {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 1rem;
 }
 
-.ward-logo-box {
-  width: 40px;
-  height: 40px;
-  background: var(--zone-bg-panel);
-  border: 1px solid var(--ward-green);
+.ward-chevron-seal {
+  width: 44px;
+  height: 44px;
+  background: var(--ward-panel);
+  border: 1px solid var(--ward-orange);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ward-green-light);
-  font-size: 1.25rem;
-  box-shadow: inset 0 0 10px rgba(101, 163, 13, 0.2);
+  position: relative;
+  box-shadow: inset 0 0 12px var(--ward-orange-glow);
+}
+
+.ward-chevron-seal::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 6px;
+  height: 6px;
+  background: var(--ward-orange);
+}
+
+.ward-chevron-seal i {
+  color: var(--ward-orange);
+  font-size: 1.4rem;
 }
 
 .ward-titles {
@@ -129,540 +149,820 @@ body {
   flex-direction: column;
 }
 
-.ward-main-title {
-  font-family: var(--font-mono);
+.ward-title-main {
   font-size: 1.15rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.ward-sub-title {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-}
-
-.terminal-status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  padding: 0.35rem 0.75rem;
-  background: var(--zone-bg-panel);
-  border: 1px solid var(--border-technical);
-  color: var(--text-muted);
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--ward-green-light);
-  border-radius: 50%;
-  box-shadow: 0 0 8px var(--ward-green-light);
-  animation: pulseGreen 2s infinite ease-in-out;
-}
-
-@keyframes pulseGreen {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}
-
-/* ==========================================================================
-   PRIMARY NAVIGATION (3 CORE SECTIONS)
-   ========================================================================== */
-.section-nav-wrapper {
-  margin: 1.75rem 0 1.5rem;
-  border-bottom: 1px solid var(--border-technical);
-  padding-bottom: 0.5rem;
-}
-
-.section-nav {
-  display: flex;
-  gap: 0.65rem;
-  flex-wrap: wrap;
-}
-
-.nav-btn {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.75rem 1.4rem;
-  background: var(--zone-bg-panel);
-  border: 1px solid var(--border-technical);
-  color: var(--text-muted);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  transition: all 0.15s ease;
-  position: relative;
-}
-
-.nav-btn:hover {
-  background: var(--zone-bg-panel-hover);
-  color: #fff;
-  border-color: var(--border-technical-bright);
-}
-
-.nav-btn.active {
-  background: #19241a;
-  border-color: var(--ward-green-light);
-  color: #ffffff;
-  box-shadow: inset 0 0 12px rgba(101, 163, 13, 0.25);
-}
-
-.nav-btn.active::before {
-  content: '';
-  position: absolute;
-  bottom: -0.55rem;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--ward-green-light);
-}
-
-/* ==========================================================================
-   ZONE BANNER & TACTICAL SEARCH
-   ========================================================================== */
-.zone-search-panel {
-  background: var(--zone-bg-panel);
-  border: 1px solid var(--border-technical);
-  padding: 1.15rem;
-  margin-bottom: 1.75rem;
-  position: relative;
-}
-
-.search-input-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.search-input-wrapper i {
-  position: absolute;
-  left: 1rem;
-  color: var(--text-dim);
-  font-size: 0.95rem;
-}
-
-.terminal-search-input {
-  width: 100%;
-  background: var(--zone-bg-inset);
-  border: 1px solid var(--border-technical);
-  color: #ffffff;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  padding: 0.75rem 2.75rem 0.75rem 2.75rem;
-  outline: none;
-  transition: border-color 0.15s ease;
-}
-
-.terminal-search-input:focus {
-  border-color: var(--ward-green-light);
-  box-shadow: 0 0 8px var(--ward-green-glow);
-}
-
-.clear-search-btn {
-  position: absolute;
-  right: 1rem;
-  background: none;
-  border: none;
-  color: var(--text-dim);
-  cursor: pointer;
-  display: none;
-}
-.clear-search-btn:hover { color: #fff; }
-
-/* Views Toggle */
-.terminal-view {
-  display: none;
-  animation: fadeInTerminal 0.2s ease-out;
-}
-.terminal-view.active {
-  display: block;
-}
-
-@keyframes fadeInTerminal {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ==========================================================================
-   SECTION 1: CRAFTING BY LOCATIONS
-   ========================================================================== */
-.location-selector-bar {
-  display: flex;
-  gap: 0.5rem;
-  overflow-x: auto;
-  padding-bottom: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.station-pill-btn {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.5rem 1rem;
-  background: var(--zone-bg-panel);
-  border: 1px solid var(--border-technical);
-  color: var(--text-muted);
-  cursor: pointer;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: all 0.15s ease;
-}
-
-.station-pill-btn:hover {
-  background: var(--zone-bg-panel-hover);
-  color: #fff;
-}
-
-.station-pill-btn.active {
-  background: var(--ward-olive);
-  border-color: var(--ward-green-light);
-  color: #fff;
-}
-
-.station-header-box {
-  background: var(--zone-bg-panel);
-  border-left: 3px solid var(--ward-green);
-  border-top: 1px solid var(--border-technical);
-  border-right: 1px solid var(--border-technical);
-  border-bottom: 1px solid var(--border-technical);
-  padding: 1.25rem;
-  margin-bottom: 1.5rem;
-}
-
-.station-title {
-  font-family: var(--font-mono);
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 0.3rem;
+  letter-spacing: 0.16em;
+  color: var(--text-pure);
   display: flex;
   align-items: center;
   gap: 0.6rem;
 }
 
-.station-meta {
-  font-size: 0.825rem;
-  color: var(--text-muted);
+.ward-title-main .cyrillic-mark {
+  background: var(--ward-orange);
+  color: #000000;
+  font-weight: 900;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
 }
 
-.recipes-grid {
+.ward-subtitle {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Header Telemetry Status Group */
+.header-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.telemetry-node {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+}
+
+.telemetry-label {
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.telemetry-value {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-stenciled);
+}
+
+.telemetry-value.active-green {
+  color: #22c55e;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.telemetry-value.active-orange {
+  color: var(--ward-orange-bright);
+}
+
+.live-beacon {
+  width: 7px;
+  height: 7px;
+  background: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #22c55e;
+  animation: pulseBeacon 1.8s infinite ease-in-out;
+}
+
+@keyframes pulseBeacon {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.85); }
+}
+
+/* ==========================================================================
+   COMMAND FRAME: SIDEBAR + MAIN OPERATIONAL STAGE
+   ========================================================================== */
+.terminal-body {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  flex: 1;
+}
+
+/* Tactical Sidebar */
+.ward-sidebar {
+  background: var(--ward-darkest);
+  border-right: 2px solid var(--ward-border);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.sidebar-group-title {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  padding: 0 0.5rem 0.4rem;
+  border-bottom: 1px dashed var(--ward-border);
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sidebar-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sidebar-nav-item {
+  width: 100%;
+}
+
+.nav-link-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--ward-panel);
+  border: 1px solid var(--ward-border-subtle);
+  border-left: 3px solid transparent;
+  padding: 0.65rem 0.85rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.825rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.12s ease;
+}
+
+.nav-link-btn:hover {
+  background: var(--ward-panel-hover);
+  color: var(--text-pure);
+  border-color: var(--ward-border-bright);
+}
+
+.nav-link-btn.active {
+  background: #1c1a17;
+  border-color: var(--ward-orange);
+  border-left: 4px solid var(--ward-orange);
+  color: #ffffff;
+  box-shadow: inset 0 0 10px var(--ward-orange-glow);
+}
+
+.nav-code {
+  color: var(--ward-orange);
+  font-size: 0.75rem;
+}
+
+.sidebar-terminal-info {
+  margin-top: auto;
+  background: var(--ward-panel);
+  border: 1px solid var(--ward-border);
+  padding: 0.85rem;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.sidebar-terminal-info strong {
+  color: var(--ward-orange);
+}
+
+/* ==========================================================================
+   OPERATIONAL STAGE (VIEWS)
+   ========================================================================== */
+.operational-stage {
+  padding: 1.75rem 2rem;
+  max-width: 1280px;
+}
+
+/* View Header Strip */
+.stage-header-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--ward-border);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.stage-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--text-pure);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stage-title i {
+  color: var(--ward-orange);
+}
+
+.stage-classification-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 0.25rem 0.65rem;
+  background: var(--ward-panel);
+  border: 1px solid var(--ward-orange-border);
+  color: var(--ward-orange-bright);
+}
+
+/* Search Bar (Tactical Terminal Style) */
+.stage-search-box {
+  background: var(--ward-panel);
+  border: 1px solid var(--ward-border);
+  padding: 0.85rem;
+  margin-bottom: 1.75rem;
+  position: relative;
+}
+
+.search-input-field {
+  width: 100%;
+  background: var(--ward-inset);
+  border: 1px solid var(--ward-border-subtle);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  padding: 0.7rem 2.5rem 0.7rem 2.5rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.search-input-field:focus {
+  border-color: var(--ward-orange);
+  box-shadow: 0 0 8px var(--ward-orange-glow);
+}
+
+.search-icon-fixed {
+  position: absolute;
+  left: 1.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-dim);
+}
+
+/* Tab Views */
+.stage-view-panel {
+  display: none;
+  animation: terminalFade 0.18s ease-out;
+}
+.stage-view-panel.active {
+  display: block;
+}
+
+@keyframes terminalFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   MODULE 1: COMMAND & TELEMETRY DASHBOARD
+   ========================================================================== */
+.telemetry-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.telemetry-card {
+  background: var(--ward-panel);
+  border: 1px solid var(--ward-border);
+  border-top: 3px solid var(--ward-orange);
+  padding: 1.1rem;
+}
+
+.telemetry-card-title {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.4rem;
+}
+
+.telemetry-card-val {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-pure);
+  letter-spacing: 0.05em;
+}
+
+.telemetry-card-sub {
+  font-size: 0.72rem;
+  color: var(--ward-orange);
+  margin-top: 0.25rem;
+}
+
+.dashboard-split-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.5rem;
+}
+
+.command-box {
+  background: var(--ward-panel);
+  border: 1px solid var(--ward-border);
+  padding: 1.25rem;
+}
+
+.command-box-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-pure);
+  border-bottom: 1px solid var(--ward-border);
+  padding-bottom: 0.65rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.event-log-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.event-log-item {
+  background: var(--ward-inset);
+  border-left: 2px solid var(--ward-orange);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.8rem;
+}
+
+.event-log-time {
+  color: var(--ward-orange-bright);
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+}
+
+/* ==========================================================================
+   MODULE 2: CRAFTING WORKBENCHES (LOGISTICS)
+   ========================================================================== */
+.crafting-stations-selector {
+  display: flex;
+  gap: 0.65rem;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.station-tab-btn {
+  background: var(--ward-panel);
+  border: 1px solid var(--ward-border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.825rem;
+  font-weight: 700;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+  transition: all 0.12s ease;
+}
+
+.station-tab-btn:hover {
+  background: var(--ward-panel-hover);
+  color: #fff;
+}
+
+.station-tab-btn.active {
+  background: #1f1b16;
+  border-color: var(--ward-orange);
+  color: #ffffff;
+  box-shadow: inset 0 0 10px var(--ward-orange-glow);
+}
+
+.station-banner-box {
+  background: var(--ward-panel);
+  border: 1px solid var(--ward-border);
+  border-left: 4px solid var(--ward-orange);
+  padding: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.recipes-matrix-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 1.25rem;
-  margin-bottom: 3rem;
 }
 
-.recipe-card {
-  background: var(--zone-bg-panel);
-  border: 1px solid var(--border-technical);
+.recipe-spec-card {
+  background: var(--ward-panel);
+  border: 1px solid var(--ward-border);
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  position: relative;
-  transition: border-color 0.15s ease;
 }
 
-.recipe-card:hover {
-  border-color: var(--border-technical-bright);
-}
-
-.recipe-card-header {
+.recipe-card-top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 0.85rem;
-  border-bottom: 1px dashed var(--border-technical);
+  border-bottom: 1px dashed var(--ward-border);
   padding-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
-.recipe-item-name {
-  font-family: var(--font-mono);
+.recipe-output-title {
   font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text-green);
+  font-weight: 800;
+  color: var(--text-pure);
 }
 
-.recipe-category-tag {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  background: var(--zone-bg-inset);
-  border: 1px solid var(--border-technical);
-  padding: 0.2rem 0.5rem;
-  color: var(--text-muted);
+.recipe-category-pill {
+  font-size: 0.68rem;
+  padding: 0.15rem 0.45rem;
+  background: var(--ward-inset);
+  border: 1px solid var(--ward-border);
+  color: var(--ward-orange);
   text-transform: uppercase;
 }
 
-.materials-block-title {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  margin-bottom: 0.5rem;
-  letter-spacing: 0.05em;
-}
-
-.materials-checklist {
+.recipe-mat-list {
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  margin-bottom: 1rem;
 }
 
-.mat-item {
+.recipe-mat-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--zone-bg-inset);
-  border: 1px solid var(--border-technical);
+  background: var(--ward-inset);
+  border: 1px solid var(--ward-border-subtle);
   padding: 0.45rem 0.75rem;
   font-size: 0.85rem;
 }
 
-.mat-qty-badge {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--ward-amber-bright);
-}
-
-.recipe-notes {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  border-top: 1px solid var(--border-technical);
-  padding-top: 0.65rem;
-  font-style: italic;
+.mat-qty-box {
+  color: var(--ward-orange-bright);
+  font-weight: 800;
 }
 
 /* ==========================================================================
-   SECTION 2: VENDORS
+   MODULE 3: VENDORS & WARD ARSENAL
    ========================================================================== */
-.vendor-selector-grid {
+.vendor-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 0.75rem;
   margin-bottom: 1.75rem;
 }
 
-.vendor-select-card {
-  background: var(--zone-bg-panel);
-  border: 1px solid var(--border-technical);
+.vendor-unit-card {
+  background: var(--ward-panel);
+  border: 1px solid var(--ward-border);
   padding: 1rem;
   cursor: pointer;
-  transition: all 0.15s ease;
   text-align: left;
+  transition: all 0.12s ease;
 }
 
-.vendor-select-card:hover {
-  background: var(--zone-bg-panel-hover);
-  border-color: var(--border-technical-bright);
+.vendor-unit-card:hover {
+  background: var(--ward-panel-hover);
+  border-color: var(--ward-border-bright);
 }
 
-.vendor-select-card.active {
-  background: #172218;
-  border-color: var(--ward-green-light);
-  box-shadow: inset 0 0 10px rgba(101, 163, 13, 0.2);
+.vendor-unit-card.active {
+  background: #1d1b16;
+  border-color: var(--ward-orange);
+  box-shadow: inset 0 0 10px var(--ward-orange-glow);
 }
 
-.vendor-card-name {
-  font-family: var(--font-mono);
+.vendor-unit-title {
   font-size: 0.95rem;
-  font-weight: 700;
-  color: #ffffff;
+  font-weight: 800;
+  color: #fff;
   margin-bottom: 0.2rem;
 }
 
-.vendor-card-role {
+.vendor-unit-role {
   font-size: 0.78rem;
-  color: var(--text-green);
+  color: var(--ward-orange);
 }
 
-.vendor-inventory-box {
-  background: var(--zone-bg-panel);
-  border: 1px solid var(--border-technical);
-  margin-bottom: 3rem;
+.technical-table-wrapper {
+  background: var(--ward-panel);
+  border: 1px solid var(--ward-border);
 }
 
-.vendor-inventory-header {
-  padding: 1.25rem;
-  border-bottom: 1px solid var(--border-technical);
-  background: var(--zone-bg-inset);
-}
-
-.vendor-title {
-  font-family: var(--font-mono);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 0.25rem;
-}
-
-.vendor-meta-location {
-  font-size: 0.825rem;
-  color: var(--ward-amber-bright);
-}
-
-.technical-table {
+.ward-military-table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
   font-size: 0.875rem;
 }
 
-.technical-table th {
-  background: #0e130f;
+.ward-military-table th {
+  background: var(--ward-inset);
   color: var(--text-dim);
-  font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   padding: 0.85rem 1.25rem;
-  border-bottom: 1px solid var(--border-technical);
+  border-bottom: 1px solid var(--ward-border);
 }
 
-.technical-table td {
+.ward-military-table td {
   padding: 0.85rem 1.25rem;
-  border-bottom: 1px solid var(--border-technical);
-  vertical-align: middle;
+  border-bottom: 1px solid var(--ward-border);
 }
 
-.technical-table tr:hover td {
-  background: var(--zone-bg-panel-hover);
+.ward-military-table tr:hover td {
+  background: var(--ward-panel-hover);
 }
 
-.price-roubles {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--ward-amber-bright);
+.rouble-price-tag {
+  font-weight: 800;
+  color: var(--ward-orange-bright);
 }
 
 /* ==========================================================================
-   SECTION 3: WARD BUYING PRICES
+   MODULE 4: WARD BUYING PRICES (REQUISITIONS & MUTANT PARTS)
    ========================================================================== */
-.ward-requisition-banner {
-  background: #141f15;
-  border: 1px solid var(--ward-green);
-  border-left: 4px solid var(--ward-green-light);
+.ward-directive-banner {
+  background: #171410;
+  border: 1px solid var(--ward-orange);
+  border-left: 4px solid var(--ward-orange);
   padding: 1.25rem;
   margin-bottom: 2rem;
 }
 
-.ward-banner-title {
-  font-family: var(--font-mono);
-  font-size: 1.1rem;
+.ward-directive-title {
+  font-size: 1rem;
   font-weight: 800;
   color: #ffffff;
   margin-bottom: 0.35rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
 
-.ward-banner-desc {
-  font-size: 0.875rem;
-  color: var(--text-muted);
-  line-height: 1.4;
-}
-
-.ward-category-section {
-  margin-bottom: 2.25rem;
-}
-
-.ward-category-title {
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--text-green);
-  text-transform: uppercase;
+.ward-group-title-strip {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ward-orange-bright);
   letter-spacing: 0.08em;
-  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  margin: 2rem 0 0.85rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
 
-.ward-category-desc {
-  font-size: 0.8rem;
-  color: var(--text-dim);
-  margin-bottom: 0.85rem;
-}
-
-.priority-badge {
-  font-family: var(--font-mono);
+.priority-stamp {
   font-size: 0.65rem;
-  font-weight: 700;
-  padding: 0.15rem 0.45rem;
+  font-weight: 800;
+  padding: 0.2rem 0.5rem;
   text-transform: uppercase;
-  border: 1px solid var(--border-technical);
+  border: 1px solid var(--ward-border);
 }
 
 .priority-MÁXIMA {
-  color: var(--ward-red);
+  color: #ef4444;
   border-color: rgba(239, 68, 68, 0.4);
-  background: rgba(239, 68, 68, 0.1);
+  background: rgba(239, 68, 68, 0.12);
 }
 .priority-ALTA {
-  color: var(--ward-amber-bright);
-  border-color: rgba(245, 158, 11, 0.4);
-  background: rgba(245, 158, 11, 0.1);
+  color: var(--ward-orange-bright);
+  border-color: var(--ward-orange-border);
+  background: rgba(255, 85, 0, 0.12);
 }
 .priority-MÉDIA {
-  color: var(--text-green);
-  border-color: rgba(132, 204, 22, 0.4);
-  background: rgba(132, 204, 22, 0.1);
+  color: #22c55e;
+  border-color: rgba(34, 197, 94, 0.4);
+  background: rgba(34, 197, 94, 0.12);
 }
 .priority-BAIXA {
   color: var(--text-muted);
-  border-color: var(--border-technical);
-  background: var(--zone-bg-inset);
+  background: var(--ward-inset);
 }
 
 /* ==========================================================================
-   FOOTER & TACTICAL STAMP
+   MODULE 5: TACTICAL SECTOR MAP
    ========================================================================== */
-.terminal-footer {
-  margin-top: 4rem;
-  border-top: 1px solid var(--border-technical);
-  padding: 2rem 0;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+.tactical-map-viewport {
+  background: var(--ward-inset);
+  border: 2px solid var(--ward-border);
+  padding: 1.5rem;
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(255, 85, 0, 0.05) 0%, transparent 65%),
+    repeating-linear-gradient(0deg, rgba(39, 51, 40, 0.3) 0px, rgba(39, 51, 40, 0.3) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(90deg, rgba(39, 51, 40, 0.3) 0px, rgba(39, 51, 40, 0.3) 1px, transparent 1px, transparent 40px);
+}
+
+.map-grid-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.map-sector-node {
+  background: rgba(20, 25, 21, 0.85);
+  border: 1px solid var(--ward-border);
+  padding: 1rem;
+  position: relative;
+}
+
+.map-sector-node.ward-controlled {
+  border-color: var(--ward-orange);
+  box-shadow: inset 0 0 15px rgba(255, 85, 0, 0.15);
+}
+
+.sector-code {
+  font-size: 0.72rem;
+  color: var(--ward-orange);
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+}
+
+.sector-name {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.4rem;
+}
+
+.sector-status-tag {
+  font-size: 0.72rem;
   color: var(--text-dim);
 }
 
-.tactical-stamp {
-  display: inline-block;
-  border: 1px dashed var(--border-technical-bright);
-  padding: 0.4rem 1rem;
-  margin-bottom: 0.75rem;
-  color: var(--text-muted);
+/* ==========================================================================
+   MODULE 6: PERSONNEL DOSSIERS & TRUST INDEX
+   ========================================================================== */
+.personnel-dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1.5rem;
 }
 
-@media (max-width: 768px) {
-  .recipes-grid {
+.operator-dossier-card {
+  background: var(--ward-panel);
+  border: 1px solid var(--ward-border);
+  padding: 1.4rem;
+  position: relative;
+}
+
+.operator-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  border-bottom: 1px solid var(--ward-border);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.operator-id-frame {
+  width: 60px;
+  height: 60px;
+  background: var(--ward-inset);
+  border: 2px solid var(--ward-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: var(--ward-orange);
+}
+
+.operator-callsign {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.08em;
+}
+
+.operator-rank {
+  font-size: 0.8rem;
+  color: var(--ward-orange);
+}
+
+.trust-index-box {
+  background: var(--ward-inset);
+  border: 1px solid var(--ward-border-subtle);
+  padding: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.trust-bar-fill {
+  height: 8px;
+  background: var(--ward-border);
+  margin-top: 0.4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.trust-bar-fill-inner {
+  height: 100%;
+  background: var(--ward-orange);
+  box-shadow: 0 0 8px var(--ward-orange-glow);
+}
+
+.operator-records-list {
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.operator-records-list li::before {
+  content: '▸ ';
+  color: var(--ward-orange);
+}
+
+/* ==========================================================================
+   MODULE 7: DIGITIZED CLASSIFIED ARCHIVES
+   ========================================================================== */
+.archives-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.classified-doc-sheet {
+  background: #161816;
+  border: 1px solid #333d34;
+  border-left: 6px solid var(--ward-orange);
+  padding: 1.75rem;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+}
+
+.doc-stamp-top {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  border: 2px solid var(--ward-orange);
+  color: var(--ward-orange);
+  padding: 0.25rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  transform: rotate(-3deg);
+}
+
+.doc-header-meta {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-bottom: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+.doc-title-main {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.doc-body-text {
+  font-size: 0.9rem;
+  color: #cfd8cf;
+  line-height: 1.6;
+  border-top: 1px dashed var(--ward-border);
+  padding-top: 1rem;
+}
+
+/* ==========================================================================
+   TACTICAL RESPONSIVE ADAPTATIONS
+   ========================================================================== */
+@media (max-width: 992px) {
+  .terminal-body {
     grid-template-columns: 1fr;
   }
-  .section-nav {
-    flex-direction: column;
+  .ward-sidebar {
+    border-right: none;
+    border-bottom: 2px solid var(--ward-border);
   }
-  .nav-btn {
-    width: 100%;
-    justify-content: center;
+  .sidebar-nav-list {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+  .nav-link-btn {
+    white-space: nowrap;
+  }
+  .telemetry-grid-4 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dashboard-split-grid {
+    grid-template-columns: 1fr;
+  }
+  .map-grid-matrix {
+    grid-template-columns: 1fr;
   }
 }
